@@ -1,0 +1,23 @@
+*{box-sizing:border-box} [hidden]{display:none!important}
+:root{--navy:#132e47;--teal:#007c75;--muted:#576e81;--line:#dbe4eb;--tint:#e4f6f3}
+body{margin:0;font:14px/1.65 "Segoe UI","Microsoft YaHei",sans-serif;color:var(--navy);background:#f1f5f8}
+header,main,.row,.bar,.brand{display:flex;align-items:center;gap:12px}
+header{background:#102c46;color:white;padding:16px max(3vw,20px);flex-wrap:wrap;box-shadow:0 2px 10px #0e223512}
+.brand{font-size:19px;font-weight:650;letter-spacing:-.35px;margin-right:auto}header span{font:12px/1.6 Consolas,monospace;color:#98ece2}
+main{max-width:1600px;align-items:flex-start;margin:26px auto;padding:0 3vw;display:grid;grid-template-columns:minmax(266px,1fr) minmax(420px,2.15fr) minmax(265px,1.06fr);gap:20px}
+aside,article{min-width:0}section,#login{background:white;border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px;box-shadow:0 4px 14px #21395004;overflow-wrap:anywhere}
+#login{max-width:435px;margin:12vh auto 0;padding:34px}
+label{display:block;font-weight:600;font-size:13px}h1,h2,h3,p{margin:0 0 12px}h1{font-size:23px;line-height:1.45;margin:12px 0}h2{font-size:17px}h3{font-size:13px;margin:15px 0 8px}p,#meta,#connection,footer{color:var(--muted);font-size:13px}small{display:block;font:bold 11px/1.8 Consolas,monospace;letter-spacing:1.5px;color:var(--teal);margin-bottom:5px}
+input,select,textarea,button{font:inherit;max-width:100%;border:1px solid #cbd9e3;border-radius:8px;color:var(--navy);background:white;padding:8px 10px}button{cursor:pointer;font-weight:550}button:hover{border-color:var(--teal);background:#f0fafa}button:disabled{opacity:.55;cursor:wait}input,textarea,select{width:100%;margin:5px 0 10px;background:#fbfdfe}textarea{resize:vertical}select{padding:7px 2px}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #25a8bd}
+.row label{flex:1;min-width:0}.row{gap:6px;align-items:stretch}.primary,.primary:hover{background:var(--teal);color:white;border-color:var(--teal);width:100%;margin:6px 0}.primary:hover{background:#056b63}
+#examples button,nav button{display:block;font-size:13px;text-align:left;width:100%;border:0;padding:8px 7px;border-bottom:1px solid #edf1f5;border-radius:4px}
+#examples button:before{content:'↗　';color:var(--teal)}nav button{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}nav button.active{background:var(--tint);color:var(--teal)}nav{max-height:280px;overflow:auto}
+.bar{justify-content:space-between;flex-wrap:wrap}strong,#connection{background:var(--tint);color:#096760;padding:4px 10px;border-radius:6px;font-size:12px}#connection:empty{display:none}
+#summary{font-size:16px;margin-top:10px}#actions button{margin:8px 7px 0 0}#actions .primary{width:auto;padding:9px 20px}
+#events{padding:0;list-style:none;max-height:205px;overflow:auto;margin-bottom:0}#events li{border-bottom:1px solid var(--line);font:13px/2.3 Consolas,monospace}#events li:before{content:'●';color:var(--teal);margin-right:11px}
+#proof p{padding:10px 0;border-bottom:1px solid var(--line)}#proof button{font-size:12px;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid var(--line);text-align:left;padding:9px 6px}th{background:#f1f5f8;color:var(--muted)}canvas{width:100%;height:auto}
+.metric{padding:14px 16px;background:#f2f8f9;border-left:3px solid var(--teal);margin:11px 0}.metric b{display:block;font-size:24px;color:var(--teal);font-variant-numeric:tabular-nums}
+.note{background:#ebf5f5}.note h3{margin:0 0 7px}#error{margin:10px 3vw;background:#fff3ee;border:1px solid #efc7aa;color:#973e25;padding:10px 14px;border-radius:8px}footer{text-align:center;padding:20px}
+@media(max-width:1090px){main{grid-template-columns:290px minmax(0,1fr)}main>aside:last-child{grid-column:2}}
+@media(max-width:730px){main{display:block;padding:0 13px}.brand{font-size:17px;width:100%}header{gap:7px}section{padding:16px}#login{margin:50px 12px}nav{max-height:120px}h1{font-size:20px}td,th{font-size:12px;padding:7px 3px}}

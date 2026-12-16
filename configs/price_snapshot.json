@@ -1,0 +1,25 @@
+{
+ "model": "deepseek-flash",
+ "version": "DeepSeek-V4.1-Flash-1017",
+ "source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+ "checked": "2026-12-14T10:05:56.498121+00:00",
+ "currency": "CNY",
+ "per_million_tokens": [
+  "cache_hit",
+  "cache_miss",
+  "output"
+ ],
+ "off_peak": [
+  0.02,
+  1,
+  4
+ ],
+ "peak": [
+  0.04,
+  2,
+  8
+ ],
+ "price_identity": "9a58ed390ee7f4a449b018651e96e250e7cc733ab42b8199cbd7bed2fdab5045",
+ "platform_bill_verified": false,
+ "tax": "no separate assumption; verify before execution"
+}

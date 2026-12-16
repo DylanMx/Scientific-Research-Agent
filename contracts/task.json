@@ -1,0 +1,496 @@
+{
+ "$defs": {
+  "Clarify": {
+   "additionalProperties": false,
+   "properties": {
+    "kind": {
+     "const": "clarify",
+     "title": "Kind",
+     "type": "string"
+    }
+   },
+   "required": [
+    "kind"
+   ],
+   "title": "Clarify",
+   "type": "object"
+  },
+  "Compare": {
+   "additionalProperties": false,
+   "properties": {
+    "kind": {
+     "const": "compare",
+     "title": "Kind",
+     "type": "string"
+    },
+    "records": {
+     "items": {
+      "pattern": "^[RP][0-9]{3}$",
+      "type": "string"
+     },
+     "maxItems": 2,
+     "minItems": 2,
+     "title": "Records",
+     "type": "array"
+    },
+    "version": {
+     "enum": [
+      "v1",
+      "v2"
+     ],
+     "title": "Version",
+     "type": "string"
+    },
+    "metric": {
+     "enum": [
+      "relative_l2",
+      "runtime_seconds"
+     ],
+     "title": "Metric",
+     "type": "string"
+    }
+   },
+   "required": [
+    "kind",
+    "records",
+    "version",
+    "metric"
+   ],
+   "title": "Compare",
+   "type": "object"
+  },
+  "FilterTask": {
+   "additionalProperties": false,
+   "properties": {
+    "kind": {
+     "const": "filter",
+     "title": "Kind",
+     "type": "string"
+    },
+    "filters": {
+     "$ref": "#/$defs/Filters"
+    },
+    "version": {
+     "enum": [
+      "v1",
+      "v2"
+     ],
+     "title": "Version",
+     "type": "string"
+    },
+    "complete": {
+     "default": false,
+     "title": "Complete",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "kind",
+    "filters",
+    "version"
+   ],
+   "title": "FilterTask",
+   "type": "object"
+  },
+  "Filters": {
+   "additionalProperties": false,
+   "properties": {
+    "record": {
+     "anyOf": [
+      {
+       "pattern": "^[RP][0-9]{3}$",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Record"
+    },
+    "case": {
+     "anyOf": [
+      {
+       "pattern": "^(C[0-9]{2}|MMS)$",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Case"
+    },
+    "geometry": {
+     "anyOf": [
+      {
+       "enum": [
+        "circle",
+        "ellipse",
+        "petal",
+        "square"
+       ],
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Geometry"
+    },
+    "method": {
+     "anyOf": [
+      {
+       "enum": [
+        "gPC-sim",
+        "PINN-sim",
+        "FD5"
+       ],
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Method"
+    },
+    "seed": {
+     "anyOf": [
+      {
+       "maximum": 1000000,
+       "minimum": 0,
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Seed"
+    },
+    "amplitude": {
+     "anyOf": [
+      {
+       "maximum": 1,
+       "minimum": 0,
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Amplitude"
+    },
+    "degree": {
+     "anyOf": [
+      {
+       "maximum": 100,
+       "minimum": 0,
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Degree"
+    },
+    "n": {
+     "anyOf": [
+      {
+       "exclusiveMinimum": 0,
+       "maximum": 100000,
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "N"
+    }
+   },
+   "title": "Filters",
+   "type": "object"
+  },
+  "Lookup": {
+   "additionalProperties": false,
+   "properties": {
+    "kind": {
+     "const": "lookup",
+     "title": "Kind",
+     "type": "string"
+    },
+    "records": {
+     "items": {
+      "pattern": "^[RP][0-9]{3}$",
+      "type": "string"
+     },
+     "maxItems": 1,
+     "minItems": 1,
+     "title": "Records",
+     "type": "array"
+    },
+    "version": {
+     "enum": [
+      "v1",
+      "v2"
+     ],
+     "title": "Version",
+     "type": "string"
+    }
+   },
+   "required": [
+    "kind",
+    "records",
+    "version"
+   ],
+   "title": "Lookup",
+   "type": "object"
+  },
+  "Multi": {
+   "additionalProperties": false,
+   "properties": {
+    "kind": {
+     "enum": [
+      "multi",
+      "comparison_report"
+     ],
+     "title": "Kind",
+     "type": "string"
+    },
+    "records": {
+     "items": {
+      "pattern": "^[RP][0-9]{3}$",
+      "type": "string"
+     },
+     "maxItems": 2,
+     "minItems": 2,
+     "title": "Records",
+     "type": "array"
+    },
+    "version": {
+     "enum": [
+      "v1",
+      "v2"
+     ],
+     "title": "Version",
+     "type": "string"
+    },
+    "metrics": {
+     "items": {
+      "enum": [
+       "relative_l2",
+       "runtime_seconds"
+      ],
+      "type": "string"
+     },
+     "maxItems": 2,
+     "minItems": 1,
+     "title": "Metrics",
+     "type": "array"
+    }
+   },
+   "required": [
+    "kind",
+    "records",
+    "version",
+    "metrics"
+   ],
+   "title": "Multi",
+   "type": "object"
+  },
+  "Order": {
+   "additionalProperties": false,
+   "properties": {
+    "kind": {
+     "const": "order",
+     "title": "Kind",
+     "type": "string"
+    },
+    "records": {
+     "items": {
+      "pattern": "^[RP][0-9]{3}$",
+      "type": "string"
+     },
+     "maxItems": 4,
+     "minItems": 2,
+     "title": "Records",
+     "type": "array"
+    },
+    "version": {
+     "enum": [
+      "v1",
+      "v2"
+     ],
+     "title": "Version",
+     "type": "string"
+    }
+   },
+   "required": [
+    "kind",
+    "records",
+    "version"
+   ],
+   "title": "Order",
+   "type": "object"
+  },
+  "QA": {
+   "additionalProperties": false,
+   "properties": {
+    "kind": {
+     "const": "qa",
+     "title": "Kind",
+     "type": "string"
+    },
+    "topic": {
+     "maxLength": 1200,
+     "minLength": 1,
+     "title": "Topic",
+     "type": "string"
+    },
+    "version": {
+     "default": "v1",
+     "enum": [
+      "v1",
+      "v2"
+     ],
+     "title": "Version",
+     "type": "string"
+    }
+   },
+   "required": [
+    "kind",
+    "topic"
+   ],
+   "title": "QA",
+   "type": "object"
+  },
+  "Report": {
+   "additionalProperties": false,
+   "properties": {
+    "kind": {
+     "const": "report",
+     "title": "Kind",
+     "type": "string"
+    },
+    "records": {
+     "items": {
+      "pattern": "^[RP][0-9]{3}$",
+      "type": "string"
+     },
+     "maxItems": 4,
+     "minItems": 2,
+     "title": "Records",
+     "type": "array"
+    },
+    "version": {
+     "enum": [
+      "v1",
+      "v2"
+     ],
+     "title": "Version",
+     "type": "string"
+    }
+   },
+   "required": [
+    "kind",
+    "records",
+    "version"
+   ],
+   "title": "Report",
+   "type": "object"
+  },
+  "Statistics": {
+   "additionalProperties": false,
+   "properties": {
+    "kind": {
+     "const": "statistics",
+     "title": "Kind",
+     "type": "string"
+    },
+    "records": {
+     "items": {
+      "pattern": "^[RP][0-9]{3}$",
+      "type": "string"
+     },
+     "maxItems": 4,
+     "minItems": 1,
+     "title": "Records",
+     "type": "array"
+    },
+    "version": {
+     "enum": [
+      "v1",
+      "v2"
+     ],
+     "title": "Version",
+     "type": "string"
+    },
+    "metric": {
+     "enum": [
+      "relative_l2",
+      "runtime_seconds"
+     ],
+     "title": "Metric",
+     "type": "string"
+    }
+   },
+   "required": [
+    "kind",
+    "records",
+    "version",
+    "metric"
+   ],
+   "title": "Statistics",
+   "type": "object"
+  }
+ },
+ "discriminator": {
+  "mapping": {
+   "clarify": "#/$defs/Clarify",
+   "compare": "#/$defs/Compare",
+   "comparison_report": "#/$defs/Multi",
+   "filter": "#/$defs/FilterTask",
+   "lookup": "#/$defs/Lookup",
+   "multi": "#/$defs/Multi",
+   "order": "#/$defs/Order",
+   "qa": "#/$defs/QA",
+   "report": "#/$defs/Report",
+   "statistics": "#/$defs/Statistics"
+  },
+  "propertyName": "kind"
+ },
+ "oneOf": [
+  {
+   "$ref": "#/$defs/QA"
+  },
+  {
+   "$ref": "#/$defs/Lookup"
+  },
+  {
+   "$ref": "#/$defs/Compare"
+  },
+  {
+   "$ref": "#/$defs/Order"
+  },
+  {
+   "$ref": "#/$defs/Report"
+  },
+  {
+   "$ref": "#/$defs/Statistics"
+  },
+  {
+   "$ref": "#/$defs/FilterTask"
+  },
+  {
+   "$ref": "#/$defs/Multi"
+  },
+  {
+   "$ref": "#/$defs/Clarify"
+  }
+ ]
+}

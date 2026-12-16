@@ -1,0 +1,11 @@
+{
+ "data/poisson/convergence.png": "2fc8784024b2ec87a1d9b55052c4a220f0249f10db80bd53f71ba4305f074011",
+ "data/poisson/P015.npz": "85a17f690d995ab35db85c05d14563ef133b0f227d46e9986bbfe0f5027e0086",
+ "data/poisson/P031.npz": "438f6a91a4e9d59c450d68b262a70fbee5481f47a5d58b88bbb90be9652cdc80",
+ "data/poisson/P063.npz": "2276f030ebafd3aeaf422dc79787e1bcd92de78de9cd8d028093de061ae74ac9",
+ "data/poisson/P127.npz": "af1aa170ffda8307f1461ffa33d93fb5a39590c29e8abc766d4bad368b8308b5",
+ "data/poisson/poisson_runs.csv": "375a110a39e813348136a50217399c0aa737ca666c94980bdde26199f159d7b6",
+ "data/poisson/poisson_runs.jsonl": "639e8005270c36ad303fd870c37f9ad29d3752c48f9061b8098096537f6ef1e1",
+ "evaluation/public/observations.json": "4dfa1e2f606cada8b3e8e03a420c609b70bf39f24b0eceb9e9220d0b3b8eb14a",
+ "evaluation/public/summary.json": "738522b0df5709bfd48c6d191953a5ad762087f6127c388d606a1b2a7e7863e1"
+}

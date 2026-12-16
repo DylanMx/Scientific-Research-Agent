@@ -1,0 +1,515 @@
+[
+  {
+    "doc": "02158",
+    "version": "v1",
+    "sha": "f8e1e59798d991d525b38808115905bf196942f11d09a0e351035242f9de7b4d",
+    "title": "py-pde: A Python package for solving partial differential equations",
+    "author": "David Zwicker",
+    "url": "https://joss.theoj.org/papers/10.21105/joss.02158.pdf",
+    "license": "CC BY 4.0",
+    "date": "2026-12-12",
+    "origin": "PUBLIC_SOURCE",
+    "remote": false,
+    "diagnostics": [
+      {
+        "number": 1,
+        "chars": 3294,
+        "flags": [
+          "physical page, extracted text only",
+          "sidebar order/header/footer uncertain",
+          "math and tables unchecked"
+        ],
+        "usable": true
+      },
+      {
+        "number": 2,
+        "chars": 4486,
+        "flags": [
+          "physical page, extracted text only",
+          "sidebar order/header/footer uncertain",
+          "math and tables unchecked"
+        ],
+        "usable": true
+      },
+      {
+        "number": 3,
+        "chars": 3303,
+        "flags": [
+          "physical page, extracted text only",
+          "sidebar order/header/footer uncertain",
+          "math and tables unchecked"
+        ],
+        "usable": true
+      },
+      {
+        "number": 4,
+        "chars": 404,
+        "flags": [
+          "physical page, extracted text only",
+          "sidebar order/header/footer uncertain",
+          "math and tables unchecked",
+          "last page: exclude references"
+        ],
+        "usable": false
+      }
+    ]
+  },
+  {
+    "doc": "02369",
+    "version": "v1",
+    "sha": "f712cc3b01ceda4fceea956a410688a77cd6e9ecd8394b5aa29c7c0215cbe336",
+    "title": "scikit-fem: A Python package for finite element assembly",
+    "author": "Tom Gustafsson and G. D. McBain",
+    "url": "https://joss.theoj.org/papers/10.21105/joss.02369.pdf",
+    "license": "CC BY 4.0",
+    "date": "2026-12-12",
+    "origin": "PUBLIC_SOURCE",
+    "remote": false,
+    "diagnostics": [
+      {
+        "number": 1,
+        "chars": 3699,
+        "flags": [
+          "physical page, extracted text only",
+          "sidebar order/header/footer uncertain",
+          "math and tables unchecked"
+        ],
+        "usable": true
+      },
+      {
+        "number": 2,
+        "chars": 2111,
+        "flags": [
+          "physical page, extracted text only",
+          "sidebar order/header/footer uncertain",
+          "math and tables unchecked"
+        ],
+        "usable": true
+      },
+      {
+        "number": 3,
+        "chars": 3029,
+        "flags": [
+          "physical page, extracted text only",
+          "sidebar order/header/footer uncertain",
+          "math and tables unchecked"
+        ],
+        "usable": true
+      },
+      {
+        "number": 4,
+        "chars": 413,
+        "flags": [
+          "physical page, extracted text only",
+          "sidebar order/header/footer uncertain",
+          "math and tables unchecked",
+          "last page: exclude references"
+        ],
+        "usable": false
+      }
+    ]
+  },
+  {
+    "doc": "05495",
+    "version": "v1",
+    "sha": "3afc608cb4118e625b6283b1cd1167bdf3d40409c3cde078d4b7418edbf74934",
+    "title": "PyAMG: Algebraic Multigrid Solvers in Python",
+    "author": "Nathan Bell, Luke N. Olson, Jacob Schroder and Ben Southworth",
+    "url": "https://joss.theoj.org/papers/10.21105/joss.05495.pdf",
+    "license": "CC BY 4.0",
+    "date": "2026-12-12",
+    "origin": "PUBLIC_SOURCE",
+    "remote": false,
+    "diagnostics": [
+      {
+        "number": 1,
+        "chars": 3760,
+        "flags": [
+          "physical page, extracted text only",
+          "sidebar order/header/footer uncertain",
+          "math and tables unchecked"
+        ],
+        "usable": true
+      },
+      {
+        "number": 2,
+        "chars": 3399,
+        "flags": [
+          "physical page, extracted text only",
+          "sidebar order/header/footer uncertain",
+          "math and tables unchecked"
+        ],
+        "usable": true
+      },
+      {
+        "number": 3,
+        "chars": 2134,
+        "flags": [
+          "physical page, extracted text only",
+          "sidebar order/header/footer uncertain",
+          "math and tables unchecked"
+        ],
+        "usable": true
+      },
+      {
+        "number": 4,
+        "chars": 2603,
+        "flags": [
+          "physical page, extracted text only",
+          "sidebar order/header/footer uncertain",
+          "math and tables unchecked"
+        ],
+        "usable": true
+      },
+      {
+        "number": 5,
+        "chars": 1883,
+        "flags": [
+          "physical page, extracted text only",
+          "sidebar order/header/footer uncertain",
+          "math and tables unchecked",
+          "last page: exclude references"
+        ],
+        "usable": false
+      }
+    ]
+  },
+  {
+    "doc": "gpc",
+    "version": "v1",
+    "sha": "92f7e15d486b67cd6985e04645be6c6cca02b3b50eabc1e085ed3d411ae095af",
+    "title": "gPC 正交展开与随机参数",
+    "author": "Project notes (AI-assisted)",
+    "url": "data/public_corpus/gpc.md",
+    "license": "project original, release pending",
+    "date": "2026-12-12",
+    "origin": "ORIGINAL_NOTE",
+    "remote": true,
+    "diagnostics": [
+      {
+        "number": 1,
+        "chars": 133,
+        "flags": [],
+        "usable": true
+      },
+      {
+        "number": 2,
+        "chars": 107,
+        "flags": [],
+        "usable": true
+      }
+    ]
+  },
+  {
+    "doc": "l2",
+    "version": "v1",
+    "sha": "e20363c30737047cc79d95d07480796bc5ccf7272e204fd2610b56d740f28d38",
+    "title": "网格加权与相对 L2 误差",
+    "author": "Project notes (AI-assisted)",
+    "url": "data/public_corpus/l2.md",
+    "license": "project original, release pending",
+    "date": "2026-12-12",
+    "origin": "ORIGINAL_NOTE",
+    "remote": true,
+    "diagnostics": [
+      {
+        "number": 1,
+        "chars": 83,
+        "flags": [],
+        "usable": true
+      },
+      {
+        "number": 2,
+        "chars": 127,
+        "flags": [],
+        "usable": true
+      }
+    ]
+  },
+  {
+    "doc": "mms",
+    "version": "v1",
+    "sha": "fa22ba273ce0e17cb85869741b1463d958e2f81b1229f400ed70adbcc0f7267f",
+    "title": "制造解方法的作用",
+    "author": "Project notes (AI-assisted)",
+    "url": "data/public_corpus/mms.md",
+    "license": "project original, release pending",
+    "date": "2026-12-12",
+    "origin": "ORIGINAL_NOTE",
+    "remote": true,
+    "diagnostics": [
+      {
+        "number": 1,
+        "chars": 123,
+        "flags": [],
+        "usable": true
+      },
+      {
+        "number": 2,
+        "chars": 84,
+        "flags": [],
+        "usable": true
+      }
+    ]
+  },
+  {
+    "doc": "order",
+    "version": "v1",
+    "sha": "d3d2dfcd5dfe0e964eaec018284d9326293ed2a38de291f5298602fd4b047aab",
+    "title": "由实测网格估计收敛阶",
+    "author": "Project notes (AI-assisted)",
+    "url": "data/public_corpus/order.md",
+    "license": "project original, release pending",
+    "date": "2026-12-12",
+    "origin": "ORIGINAL_NOTE",
+    "remote": true,
+    "diagnostics": [
+      {
+        "number": 1,
+        "chars": 124,
+        "flags": [],
+        "usable": true
+      },
+      {
+        "number": 2,
+        "chars": 81,
+        "flags": [],
+        "usable": true
+      }
+    ]
+  },
+  {
+    "doc": "pinn",
+    "version": "v1",
+    "sha": "a6ad2a9e225688a42f8c63d3aa323d365b529c4549715332620863e74ba8299e",
+    "title": "PINNs 的目标与外部检验",
+    "author": "Project notes (AI-assisted)",
+    "url": "data/public_corpus/pinn.md",
+    "license": "project original, release pending",
+    "date": "2026-12-12",
+    "origin": "ORIGINAL_NOTE",
+    "remote": true,
+    "diagnostics": [
+      {
+        "number": 1,
+        "chars": 149,
+        "flags": [],
+        "usable": true
+      },
+      {
+        "number": 2,
+        "chars": 100,
+        "flags": [],
+        "usable": true
+      }
+    ]
+  },
+  {
+    "doc": "poisson",
+    "version": "v1",
+    "sha": "7cdbb68b62c9f31aaf2d09ec84d66a8c8d748b6de22f2df572de3f8b99b18f22",
+    "title": "Poisson 数值基准与网格收敛",
+    "author": "Project notes (AI-assisted)",
+    "url": "data/public_corpus/poisson.md",
+    "license": "project original, release pending",
+    "date": "2026-12-12",
+    "origin": "ORIGINAL_NOTE",
+    "remote": true,
+    "diagnostics": [
+      {
+        "number": 1,
+        "chars": 112,
+        "flags": [],
+        "usable": true
+      },
+      {
+        "number": 2,
+        "chars": 96,
+        "flags": [],
+        "usable": true
+      }
+    ]
+  },
+  {
+    "doc": "policy1",
+    "version": "v1",
+    "sha": "ce20350b6b24dd80020007f3059cdcd5a6047cc8ff8c276459a151311e7289cc",
+    "title": "复现规范 v1 · 历史归档",
+    "author": "Project notes (AI-assisted)",
+    "url": "data/public_corpus/policy1.md",
+    "license": "project original, release pending",
+    "date": "2026-12-12",
+    "origin": "ORIGINAL_NOTE",
+    "remote": true,
+    "diagnostics": [
+      {
+        "number": 1,
+        "chars": 91,
+        "flags": [],
+        "usable": true
+      },
+      {
+        "number": 2,
+        "chars": 67,
+        "flags": [],
+        "usable": true
+      }
+    ]
+  },
+  {
+    "doc": "policy2",
+    "version": "v2",
+    "sha": "c4c90e80b35cfb838b32bde63219cd0400ed92b76d86765745c5548bdd870ac9",
+    "title": "复现规范 v2 · 当前归档标准",
+    "author": "Project notes (AI-assisted)",
+    "url": "data/public_corpus/policy2.md",
+    "license": "project original, release pending",
+    "date": "2026-12-12",
+    "origin": "ORIGINAL_NOTE",
+    "remote": true,
+    "diagnostics": [
+      {
+        "number": 1,
+        "chars": 108,
+        "flags": [],
+        "usable": true
+      },
+      {
+        "number": 2,
+        "chars": 68,
+        "flags": [],
+        "usable": true
+      }
+    ]
+  },
+  {
+    "doc": "residual",
+    "version": "v1",
+    "sha": "b60ca92435aeadafa1ce20df7b3bf9bb717175b8781e4dd9cbd0158a33008545",
+    "title": "线性残差和离散误差的层次",
+    "author": "Project notes (AI-assisted)",
+    "url": "data/public_corpus/residual.md",
+    "license": "project original, release pending",
+    "date": "2026-12-12",
+    "origin": "ORIGINAL_NOTE",
+    "remote": true,
+    "diagnostics": [
+      {
+        "number": 1,
+        "chars": 97,
+        "flags": [],
+        "usable": true
+      },
+      {
+        "number": 2,
+        "chars": 86,
+        "flags": [],
+        "usable": true
+      }
+    ]
+  },
+  {
+    "doc": "stats",
+    "version": "v1",
+    "sha": "da2ee658de7593f380ba72ebc15cf447bbabf040ecea40ddf82f0815a1754b35",
+    "title": "跨 seed 的统计单位",
+    "author": "Project notes (AI-assisted)",
+    "url": "data/public_corpus/stats.md",
+    "license": "project original, release pending",
+    "date": "2026-12-12",
+    "origin": "ORIGINAL_NOTE",
+    "remote": true,
+    "diagnostics": [
+      {
+        "number": 1,
+        "chars": 128,
+        "flags": [],
+        "usable": true
+      },
+      {
+        "number": 2,
+        "chars": 84,
+        "flags": [],
+        "usable": true
+      }
+    ]
+  },
+  {
+    "doc": "stencil",
+    "version": "v1",
+    "sha": "525abc964cafae3b732d50149ccae5a77e91713cf10d5b88a50e42420a9d909d",
+    "title": "五点模板与 Kronecker sum",
+    "author": "Project notes (AI-assisted)",
+    "url": "data/public_corpus/stencil.md",
+    "license": "project original, release pending",
+    "date": "2026-12-12",
+    "origin": "ORIGINAL_NOTE",
+    "remote": true,
+    "diagnostics": [
+      {
+        "number": 1,
+        "chars": 100,
+        "flags": [],
+        "usable": true
+      },
+      {
+        "number": 2,
+        "chars": 98,
+        "flags": [],
+        "usable": true
+      }
+    ]
+  },
+  {
+    "doc": "timing",
+    "version": "v1",
+    "sha": "c678f6e156da56dc04e2e2bae3f2f5cd2f4ebcaf8a7bbac92665490e14747da4",
+    "title": "算法加速比与计时边界",
+    "author": "Project notes (AI-assisted)",
+    "url": "data/public_corpus/timing.md",
+    "license": "project original, release pending",
+    "date": "2026-12-12",
+    "origin": "ORIGINAL_NOTE",
+    "remote": true,
+    "diagnostics": [
+      {
+        "number": 1,
+        "chars": 87,
+        "flags": [],
+        "usable": true
+      },
+      {
+        "number": 2,
+        "chars": 94,
+        "flags": [],
+        "usable": true
+      }
+    ]
+  },
+  {
+    "doc": "uncertainty",
+    "version": "v1",
+    "sha": "bc7a570b2924ebd43724fb7174b2c4e9623afa3ac30d5b15f8cb06d7d344946a",
+    "title": "小样本二项比例与配对",
+    "author": "Project notes (AI-assisted)",
+    "url": "data/public_corpus/uncertainty.md",
+    "license": "project original, release pending",
+    "date": "2026-12-12",
+    "origin": "ORIGINAL_NOTE",
+    "remote": true,
+    "diagnostics": [
+      {
+        "number": 1,
+        "chars": 109,
+        "flags": [],
+        "usable": true
+      },
+      {
+        "number": 2,
+        "chars": 62,
+        "flags": [],
+        "usable": true
+      }
+    ]
+  }
+]

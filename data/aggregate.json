@@ -1,0 +1,35 @@
+{
+  "retrieval": {
+    "fixed_bm25/sealed": [
+      21.0,
+      24
+    ],
+    "fixed_dense/sealed": [
+      24.0,
+      24
+    ],
+    "fixed_rrf/sealed": [
+      23.0,
+      24
+    ],
+    "structure_bm25/sealed": [
+      20.0,
+      24
+    ],
+    "structure_dense/sealed": [
+      24.0,
+      24
+    ],
+    "structure_rrf/sealed": [
+      22.0,
+      24
+    ]
+  },
+  "paired_counts": [
+    10,
+    0,
+    1,
+    1
+  ],
+  "source": "Historical anonymized counts only. Paired order: both, manual only, graph only, neither."
+}

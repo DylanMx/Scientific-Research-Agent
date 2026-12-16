@@ -1,0 +1,1 @@
+{"day":"2026-12-14","source":"https://api-docs.deepseek.com/zh-cn/quick_start/pricing/","model":"DeepSeek-V4.1-Flash-1214","currency":"CNY","per_tokens":1000000,"order":["cache_hit","cache_miss","output"],"peak":[0.04,2,8],"off_peak":[0.02,1,4],"other":0,"reserve":"peak miss, full context, output max_tokens; settled estimated peak, not provider invoice","authorization":false}

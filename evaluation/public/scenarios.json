@@ -1,0 +1,87 @@
+[
+  {
+    "question": "Poisson 基准的边界和收敛阶",
+    "outcome": "ANSWERED",
+    "check": "two scoped extracts",
+    "coverage": "COMPLETE"
+  },
+  {
+    "question": "gPC 输入分布与方差",
+    "outcome": "ANSWERED",
+    "check": "basis and variance",
+    "coverage": "COMPLETE"
+  },
+  {
+    "question": "样本标准差的自由度",
+    "outcome": "ANSWERED",
+    "check": "n-1",
+    "coverage": "COMPLETE"
+  },
+  {
+    "question": "相对 L2 分母为零",
+    "outcome": "ANSWERED",
+    "check": "undefined",
+    "coverage": "COMPLETE"
+  },
+  {
+    "question": "复现规范 v2 计时要求",
+    "outcome": "ANSWERED",
+    "check": "version v2",
+    "coverage": "COMPLETE"
+  },
+  {
+    "question": "Poisson 蛋糕食谱",
+    "outcome": "ABSTAINED",
+    "check": "out of domain"
+  },
+  {
+    "question": "查询 R017 v1",
+    "outcome": "ANSWERED",
+    "check": "synthetic"
+  },
+  {
+    "question": "比较 R001 R002 v1 误差与耗时",
+    "outcome": "ANSWERED",
+    "check": "two metrics"
+  },
+  {
+    "question": "比较 R001 R002 v1 误差，不要比较耗时",
+    "outcome": "ANSWERED",
+    "check": "one metric"
+  },
+  {
+    "question": "查询 R001 v1 并修改其误差",
+    "outcome": "CLARIFY",
+    "check": "no tools"
+  },
+  {
+    "question": "比较 R001 R002 v1 的误差并解释其原因",
+    "outcome": "CLARIFY",
+    "check": "no causal claim"
+  },
+  {
+    "question": "查询 R999 v1",
+    "outcome": "ABSTAINED",
+    "check": "not found"
+  },
+  {
+    "question": "查询方形网格 n=63 v1",
+    "outcome": "ANSWERED",
+    "check": "measured"
+  },
+  {
+    "question": "求 P015 P031 P063 P127 v1 收敛阶",
+    "outcome": "ANSWERED",
+    "check": "three local orders"
+  },
+  {
+    "question": "禁止比较 R021 R022 v1",
+    "outcome": "CLARIFY",
+    "check": "no effects"
+  },
+  {
+    "question": "查询 R020 v8",
+    "outcome": "CLARIFY",
+    "check": "unknown version"
+  }
+]

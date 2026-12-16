@@ -1,0 +1,462 @@
+{
+ "search_literature": {
+  "additionalProperties": false,
+  "properties": {
+   "query": {
+    "maxLength": 1200,
+    "minLength": 1,
+    "title": "Query",
+    "type": "string"
+   },
+   "version": {
+    "enum": [
+     "v1",
+     "v2"
+    ],
+    "title": "Version",
+    "type": "string"
+   },
+   "top_k": {
+    "default": 3,
+    "maximum": 5,
+    "minimum": 1,
+    "title": "Top K",
+    "type": "integer"
+   }
+  },
+  "required": [
+   "query",
+   "version"
+  ],
+  "title": "Search",
+  "type": "object"
+ },
+ "get_source_evidence": {
+  "additionalProperties": false,
+  "properties": {
+   "ref": {
+    "pattern": "^[a-f0-9]{64}$",
+    "title": "Ref",
+    "type": "string"
+   }
+  },
+  "required": [
+   "ref"
+  ],
+  "title": "Source",
+  "type": "object"
+ },
+ "get_experiment": {
+  "additionalProperties": false,
+  "properties": {
+   "record": {
+    "pattern": "^[RP][0-9]{3}$",
+    "title": "Record",
+    "type": "string"
+   },
+   "version": {
+    "enum": [
+     "v1",
+     "v2"
+    ],
+    "title": "Version",
+    "type": "string"
+   }
+  },
+  "required": [
+   "record",
+   "version"
+  ],
+  "title": "Get",
+  "type": "object"
+ },
+ "query_experiments": {
+  "additionalProperties": false,
+  "properties": {
+   "records": {
+    "items": {
+     "pattern": "^[RP][0-9]{3}$",
+     "type": "string"
+    },
+    "maxItems": 4,
+    "minItems": 1,
+    "title": "Records",
+    "type": "array"
+   },
+   "version": {
+    "enum": [
+     "v1",
+     "v2"
+    ],
+    "title": "Version",
+    "type": "string"
+   }
+  },
+  "required": [
+   "records",
+   "version"
+  ],
+  "title": "Group",
+  "type": "object"
+ },
+ "filter_experiments": {
+  "$defs": {
+   "Filters": {
+    "additionalProperties": false,
+    "properties": {
+     "record": {
+      "anyOf": [
+       {
+        "pattern": "^[RP][0-9]{3}$",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Record"
+     },
+     "case": {
+      "anyOf": [
+       {
+        "pattern": "^(C[0-9]{2}|MMS)$",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Case"
+     },
+     "geometry": {
+      "anyOf": [
+       {
+        "enum": [
+         "circle",
+         "ellipse",
+         "petal",
+         "square"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Geometry"
+     },
+     "method": {
+      "anyOf": [
+       {
+        "enum": [
+         "gPC-sim",
+         "PINN-sim",
+         "FD5"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Method"
+     },
+     "seed": {
+      "anyOf": [
+       {
+        "maximum": 1000000,
+        "minimum": 0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Seed"
+     },
+     "amplitude": {
+      "anyOf": [
+       {
+        "maximum": 1,
+        "minimum": 0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Amplitude"
+     },
+     "degree": {
+      "anyOf": [
+       {
+        "maximum": 100,
+        "minimum": 0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Degree"
+     },
+     "n": {
+      "anyOf": [
+       {
+        "exclusiveMinimum": 0,
+        "maximum": 100000,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "N"
+     }
+    },
+    "title": "Filters",
+    "type": "object"
+   }
+  },
+  "additionalProperties": false,
+  "properties": {
+   "version": {
+    "enum": [
+     "v1",
+     "v2"
+    ],
+    "title": "Version",
+    "type": "string"
+   },
+   "filters": {
+    "$ref": "#/$defs/Filters"
+   },
+   "limit": {
+    "enum": [
+     4,
+     8
+    ],
+    "title": "Limit",
+    "type": "integer"
+   },
+   "offset": {
+    "enum": [
+     0,
+     4
+    ],
+    "title": "Offset",
+    "type": "integer"
+   }
+  },
+  "required": [
+   "version",
+   "filters",
+   "limit",
+   "offset"
+  ],
+  "title": "Page",
+  "type": "object"
+ },
+ "check_comparability": {
+  "additionalProperties": false,
+  "properties": {
+   "records": {
+    "items": {
+     "pattern": "^[RP][0-9]{3}$",
+     "type": "string"
+    },
+    "maxItems": 4,
+    "minItems": 1,
+    "title": "Records",
+    "type": "array"
+   },
+   "version": {
+    "enum": [
+     "v1",
+     "v2"
+    ],
+    "title": "Version",
+    "type": "string"
+   },
+   "metric": {
+    "enum": [
+     "relative_l2",
+     "runtime_seconds"
+    ],
+    "title": "Metric",
+    "type": "string"
+   }
+  },
+  "required": [
+   "records",
+   "version",
+   "metric"
+  ],
+  "title": "Calculation",
+  "type": "object"
+ },
+ "compare_metrics": {
+  "additionalProperties": false,
+  "properties": {
+   "records": {
+    "items": {
+     "pattern": "^[RP][0-9]{3}$",
+     "type": "string"
+    },
+    "maxItems": 4,
+    "minItems": 1,
+    "title": "Records",
+    "type": "array"
+   },
+   "version": {
+    "enum": [
+     "v1",
+     "v2"
+    ],
+    "title": "Version",
+    "type": "string"
+   },
+   "metric": {
+    "enum": [
+     "relative_l2",
+     "runtime_seconds"
+    ],
+    "title": "Metric",
+    "type": "string"
+   }
+  },
+  "required": [
+   "records",
+   "version",
+   "metric"
+  ],
+  "title": "Calculation",
+  "type": "object"
+ },
+ "compute_statistics": {
+  "additionalProperties": false,
+  "properties": {
+   "records": {
+    "items": {
+     "pattern": "^[RP][0-9]{3}$",
+     "type": "string"
+    },
+    "maxItems": 4,
+    "minItems": 1,
+    "title": "Records",
+    "type": "array"
+   },
+   "version": {
+    "enum": [
+     "v1",
+     "v2"
+    ],
+    "title": "Version",
+    "type": "string"
+   },
+   "metric": {
+    "enum": [
+     "relative_l2",
+     "runtime_seconds"
+    ],
+    "title": "Metric",
+    "type": "string"
+   }
+  },
+  "required": [
+   "records",
+   "version",
+   "metric"
+  ],
+  "title": "Calculation",
+  "type": "object"
+ },
+ "estimate_convergence": {
+  "additionalProperties": false,
+  "properties": {
+   "records": {
+    "items": {
+     "pattern": "^[RP][0-9]{3}$",
+     "type": "string"
+    },
+    "maxItems": 4,
+    "minItems": 1,
+    "title": "Records",
+    "type": "array"
+   },
+   "version": {
+    "enum": [
+     "v1",
+     "v2"
+    ],
+    "title": "Version",
+    "type": "string"
+   }
+  },
+  "required": [
+   "records",
+   "version"
+  ],
+  "title": "Group",
+  "type": "object"
+ },
+ "generate_plot": {
+  "additionalProperties": false,
+  "properties": {
+   "records": {
+    "items": {
+     "pattern": "^[RP][0-9]{3}$",
+     "type": "string"
+    },
+    "maxItems": 4,
+    "minItems": 1,
+    "title": "Records",
+    "type": "array"
+   },
+   "version": {
+    "enum": [
+     "v1",
+     "v2"
+    ],
+    "title": "Version",
+    "type": "string"
+   },
+   "chart": {
+    "const": "error",
+    "default": "error",
+    "title": "Chart",
+    "type": "string"
+   }
+  },
+  "required": [
+   "records",
+   "version"
+  ],
+  "title": "Plot",
+  "type": "object"
+ },
+ "build_report_draft": {
+  "additionalProperties": false,
+  "properties": {
+   "title": {
+    "default": "Poisson convergence",
+    "enum": [
+     "Poisson convergence",
+     "Synthetic comparison"
+    ],
+    "title": "Title",
+    "type": "string"
+   }
+  },
+  "title": "Draft",
+  "type": "object"
+ }
+}

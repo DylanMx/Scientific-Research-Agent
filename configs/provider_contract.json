@@ -1,0 +1,19 @@
+{
+ "transport": "POST https://api.deepseek.com/chat/completions",
+ "official": [
+  "https://api-docs.deepseek.com/guides/tool_calls/",
+  "https://api-docs.deepseek.com/guides/thinking_mode/",
+  "https://api-docs.deepseek.com/zh-cn/api/create-chat-completion/"
+ ],
+ "date": "2026-12-14T10:05:56.498121+00:00",
+ "model": "deepseek-flash",
+ "thinking": {
+  "type": "disabled"
+ },
+ "custom_tools": true,
+ "prompt_bytes": 49152,
+ "output": 768,
+ "raw_response_private": true,
+ "price": "9a58ed390ee7f4a449b018651e96e250e7cc733ab42b8199cbd7bed2fdab5045",
+ "snapshot_sha256": "5a91f49d102ddfc9694cdcfabde4c8c9b05b185064087976d812dc29986011d5"
+}

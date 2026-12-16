@@ -1,0 +1,42 @@
+name: Local workflow
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+      fail-fast: false
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    env:
+      PYTHONUTF8: "1"
+      HF_HUB_OFFLINE: "1"
+      PYTEST_DISABLE_PLUGIN_AUTOLOAD: "1"
+      LANGSMITH_TRACING: "false"
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6.2.0
+        with:
+          python-version: "3.13"
+      - run: python -m pip wheel . --no-deps -w dist
+      - name: Install and verify outside the checkout
+        shell: bash
+        run: |
+          unset PYTHONPATH DEEPSEEK_API_KEY
+          python -m pip install dist/*.whl pytest==9.2.0
+          python -m pip check
+          python -I tools/wheel_check.py
+          git ls-files --stage > "$RUNNER_TEMP/index.txt"
+          git diff --exit-code
+      - run: python -m pytest -q -o pythonpath= tests integration/test_http.py integration/test_boundaries.py
+      - run: python -m research_agent.q2 plan
+      - run: python -m pytest -q tests integration/test_http.py integration/test_boundaries.py --junitxml=results.xml
+      - run: python -m integration.demo
+      - run: python tools/audit_results.py
+      - run: python tools/verify_summary.py
+      - run: python tools/reproduce_examples.py

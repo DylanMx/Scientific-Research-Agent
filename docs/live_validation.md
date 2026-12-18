@@ -1,8 +1,12 @@
-# Historical RC2 provider run
+# Historical Live Model Validation
+
+These RC2 observations describe an earlier DeepSeek run. The [workbench demo](portfolio/guide.md) uses local scripted responses.
+
+## RC2 provider run
 
 This page describes the earlier L6 lifecycle. See [U results](results.md) for the later live evaluation.
 
-# A report through three real server processes
+## A report through three real server processes
 
 The original L6 work was a small engineering check with DeepSeek, an offline BGE index, FAISS, BM25 and RRF. The local application persists provider replies before graph consumption and verifies every requested tool batch. A model cannot approve a write. Only aggregated observations are included here.
 

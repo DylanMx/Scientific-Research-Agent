@@ -1,4 +1,8 @@
-# U · First-run results after review
+# Evaluation Results & Historical Evidence
+
+Read [the cross-study table](portfolio/evaluation.md) first for V, stopped tasks and the original targets. The studies below retain their own builds, planned denominators and review status.
+
+## U · First-run results after review
 
 One project owner adjudicated all 123 units with AI grading suggestions. This internally preregistered comparison used a shared author and corpus. No replacement runs. The methods have different access to tools and context. Only aggregates are public.
 
@@ -17,7 +21,7 @@ The Graph requirement was at least 13/16. Extra cited anchors failed the locked 
 
 The 48 method tasks used 80 settled calls and 97,206 tokens. The estimated peak-rate cost was CNY 0.11781008. No new unresolved charges. Run python tools/fq_summary.py for the public arithmetic. No private labels, prompts or signature files are needed.
 
-## Separate historical measurements
+### Separate historical measurements
 
 
 A targeted regression on three nearby prompts passed 3/3 automatic checks in each method. On the earlier T sample, approved refusal handling and owner review gave 11/16 Manual and 12/16 Graph, with 24/24 Graph claims directly supported and 22/28 required facets. The reviewer considered AI suggestions. All results retain separate builds, denominators and scope.
@@ -25,7 +29,7 @@ A targeted regression on three nearby prompts passed 3/3 automatic checks in eac
 
 ---
 
-# What the evidence establishes
+## RC4 · diagnostic and point-estimate studies
 
 One owner reviewed the outputs of a single internal run. Neither task authorship nor review was externally blinded. Run python tools/rc4_summary.py to reproduce the aggregate arithmetic. The public distribution excludes individual study questions, predictions, ratings and signatures.
 
@@ -43,11 +47,11 @@ The separate, previously seen diagnostic had 11/12 automatic and 10/12 strict pa
 
 RC3 automatic manual and Graph results were 12/16 and 11/16, with 11/14 each in observed pairs. The initial RC4 studies used 95 settled requests and 144,250 tokens. Three earlier unresolved provider replies remain separately reserved. No additional paid inference was used for the owner review.
 
-# Historical observations · RC2
+## RC2 · historical observations
 
 See [new qualification](qualification.md) for the model-stack migration.
 
-# Scientific results · RC2
+### Scientific results
 Every row below is from this machine. Status and semantic correctness have separate denominators. The offline tables predate the protocol repair. Read the [separate live results](live_validation.md) for the four provider-backed jobs and two report failures.
 
 |Question|Observation|Limit|
@@ -63,7 +67,7 @@ The new [aggregate observations](../evaluation/public/README.md) can be checked 
 
 ![An approved local numerical report](figures/report.png)
 
-## Additional alternating comparison on the same build
+## RC4 C · additional alternating comparison on the RC4 build
 
 This internal set uses new wording and overlapping source material. Each method ran independently. Order alternated by task. The first eight questions also ran without tools and with standard retrieval. The original 16 pairs had two missing observations. One observed partner passed and the other failed. Those observations count toward the method rates but fall outside the 14 complete pairs. Each missing cell received one separately authorized new run. Both incomplete runs remain counted in usage and in the original denominators.
 

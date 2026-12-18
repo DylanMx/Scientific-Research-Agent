@@ -1,10 +1,8 @@
-# 1.0.0-rc.5 · Qualification
+# Scientific Evaluation & Qualification
 
-Owner review with AI assistance is complete for U. The study missed strict scientific qualification. The older C review remains deferred. No new remote CI, publication, public clone or production readiness claim. See [current results](results.md).
+**Strict scientific qualification was not passed.** Start with [evidence and denominators](portfolio/evaluation.md). The V evaluation stopped early and lacks enough observations for a valid human estimate. U completed owner review with AI assistance. C review remains deferred. [Functional checks](reproduce.md) cover a different question.
 
----
-
-# RC4 qualification boundaries
+## Historical RC4 qualification boundaries
 
 Windows Q1 source plus integration passed 294 checks and 70 private guards. The isolated Q0 wheel passed 274 overlapping checks. Ubuntu WSL 2 used the same wheel and passed 294 checks. A missing archived fixture failed one of 70 private checks on the first staging pass. After restoring that fixture the entire private suite passed. The two local Chrome probes exercised clarification and multi-source evidence. Earlier restart, Q2, and private remote results retain their historical build identities. GitHub private main 06857cc6 passed Windows and Ubuntu Q0 in run 49799505180. RC4 has no remote result.
 
@@ -34,16 +32,13 @@ This previously viewed set was written by the same author. RRF can move a dense 
 
 ## Boundaries
 
-Windows CPU, local scripted responses and disposable test approvals were used for the screenshots below. The historical real DeepSeek lifecycle used a different build. Paid inference, fresh H/B comparisons, license and publication remain unavailable. No public key configuration enables paid execution.
+Windows CPU, local scripted responses and disposable test approvals were used for the screenshots below. The historical real DeepSeek lifecycle used a different build. Those runs predate the [current licensing scope](../NOTICE.md). See [Q2 boundaries](q2.md).
 
 ![Generated draft with test evidence](figures/draft.png)
 
 
-## Cross-platform verification
+### Cross-platform verification
 
 The archived RC2 migration passed on both local platforms. Both exercised Uvicorn, real HTTP and SSE, SQLite and LangGraph. Real Chrome on each host checked authorization and downloaded one test report. The earlier live L6 was a separate provider run.
 
 Both CPU installations built new FAISS indexes. The maximum change in embedding components was below 1.6e-7, with no top-five changes in 288 segmentation, method and question comparisons. Binary vector hashes and snapshot identities differ. Repeated local D/V/H scores matched, including the extra citation in the validation failure. The holdout was already known to the project author. These measurements only establish local reproducibility.
-
-
-See [owner-reviewed outcomes](results.md). Paired evaluation, matched baselines and candidate-specific remote validation remain open. The previous CI run was for 06857cc69993e1628de61394afbe839bd46e1167.

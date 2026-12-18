@@ -1,5 +1,7 @@
 # What the evidence supports
 
+The preview.1 functional demonstration passed 14/14 fixed scenarios, including a separate owner decision. Routine tests use disposable identities. The [data inventory](../data_dictionary.md) distinguishes 300 synthetic rows from four measured Poisson grids. See [historical measurements](../results.md) for cohort details.
+
 All model results below belong to earlier builds. Internally authored tasks, overlapping corpora and changed scopes prevent pooling. Missing observations stay in planned denominators. No new paid calls or V retries. Thresholds remain 85/90/85/80 percent for document recall, direct claim support, required facets and strict Graph success.
 
 | Study | Numerator / planned | Qualification |

@@ -1,6 +1,6 @@
 # Portfolio input contract
 
-Use the [installed schema](../../contracts/portfolio.openapi.json). The OpenAPI info field retains the legacy HTTP base identifier 1.0.0-rc.2. Distribution metadata is 1.0.0rc1+portfolio.1. The preview tag is v1.0.0-preview.1. Existing research/4 clients still send question, intent and retrieval. Add input_mode natural and contract portfolio/1 for explicit mode. Structured mode is limited to SCRIPTED_LOCAL.
+Use the [installed schema](../../contracts/portfolio.openapi.json). The OpenAPI info field retains the legacy HTTP base identifier 1.0.0-rc.2. Distribution metadata is 1.0.0rc1+portfolio.1. Release tags are tracked in the [version notes](../release_notes.md). Existing research/4 clients still send question, intent and retrieval. Add input_mode natural and contract portfolio/1 for explicit mode. Structured mode is limited to SCRIPTED_LOCAL.
 
 ```json
 {"input_mode":"structured","contract":"portfolio/1","intent":"read","retrieval":"bm25","task":{"kind":"multi","version":"v1","records":["R001","R002"],"metrics":["relative_l2","runtime_seconds"]}}

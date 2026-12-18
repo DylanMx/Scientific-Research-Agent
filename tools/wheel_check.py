@@ -6,10 +6,10 @@ def main():
         raise SystemExit("Use python -I with no API key")
     site=Path(sysconfig.get_paths()['purelib']).resolve()
     dist=meta.distribution('scientific-research-agent')
-    if dist.version!='1.0.0rc3':raise ValueError('version')
+    if dist.version!='1.0.0rc1+portfolio.1':raise ValueError('version')
     with tempfile.TemporaryDirectory() as d:
         script="from pathlib import Path;import research_agent as r;print(Path(r.__file__).resolve())"
-        path=Path(subprocess.check_output([sys.executable,'-I','-c',script],cwd=d,text=True).strip())
+        path=Path(subprocess.check_output([sys.executable,'-I','-X','utf8','-c',script],cwd=d,encoding='utf8').strip())
         if not path.is_relative_to(site):raise ValueError('shadowed import')
         subprocess.run([sys.executable,'-I','-m','research_agent','--help'],cwd=d,check=True)
         executable=Path(sysconfig.get_path('scripts'))/('research-agent.exe' if os.name=='nt' else 'research-agent')

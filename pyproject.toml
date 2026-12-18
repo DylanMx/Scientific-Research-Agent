@@ -3,7 +3,7 @@ requires=["setuptools>=77","wheel"]
 build-backend="setuptools.build_meta"
 [project]
 name="scientific-research-agent"
-version="1.0.0rc3"
+version="1.0.0rc1+portfolio.1"
 license="MIT"
 license-files=["LICENSE","NOTICE.md"]
 authors=[{name="DylanMx"}]

@@ -23,6 +23,14 @@
      "title": "Kind",
      "type": "string"
     },
+    "metric": {
+     "enum": [
+      "relative_l2",
+      "runtime_seconds"
+     ],
+     "title": "Metric",
+     "type": "string"
+    },
     "records": {
      "items": {
       "pattern": "^[RP][0-9]{3}$",
@@ -40,14 +48,6 @@
      ],
      "title": "Version",
      "type": "string"
-    },
-    "metric": {
-     "enum": [
-      "relative_l2",
-      "runtime_seconds"
-     ],
-     "title": "Metric",
-     "type": "string"
     }
    },
    "required": [
@@ -62,13 +62,17 @@
   "FilterTask": {
    "additionalProperties": false,
    "properties": {
+    "complete": {
+     "title": "Complete",
+     "type": "boolean"
+    },
+    "filters": {
+     "$ref": "#/$defs/Filters"
+    },
     "kind": {
      "const": "filter",
      "title": "Kind",
      "type": "string"
-    },
-    "filters": {
-     "$ref": "#/$defs/Filters"
     },
     "version": {
      "enum": [
@@ -77,17 +81,13 @@
      ],
      "title": "Version",
      "type": "string"
-    },
-    "complete": {
-     "default": false,
-     "title": "Complete",
-     "type": "boolean"
     }
    },
    "required": [
     "kind",
     "filters",
-    "version"
+    "version",
+    "complete"
    ],
    "title": "FilterTask",
    "type": "object"
@@ -95,18 +95,19 @@
   "Filters": {
    "additionalProperties": false,
    "properties": {
-    "record": {
+    "amplitude": {
      "anyOf": [
       {
-       "pattern": "^[RP][0-9]{3}$",
-       "type": "string"
+       "maximum": 1,
+       "minimum": 0,
+       "type": "number"
       },
       {
        "type": "null"
       }
      ],
      "default": null,
-     "title": "Record"
+     "title": "Amplitude"
     },
     "case": {
      "anyOf": [
@@ -120,6 +121,20 @@
      ],
      "default": null,
      "title": "Case"
+    },
+    "degree": {
+     "anyOf": [
+      {
+       "maximum": 100,
+       "minimum": 0,
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Degree"
     },
     "geometry": {
      "anyOf": [
@@ -156,48 +171,6 @@
      "default": null,
      "title": "Method"
     },
-    "seed": {
-     "anyOf": [
-      {
-       "maximum": 1000000,
-       "minimum": 0,
-       "type": "integer"
-      },
-      {
-       "type": "null"
-      }
-     ],
-     "default": null,
-     "title": "Seed"
-    },
-    "amplitude": {
-     "anyOf": [
-      {
-       "maximum": 1,
-       "minimum": 0,
-       "type": "number"
-      },
-      {
-       "type": "null"
-      }
-     ],
-     "default": null,
-     "title": "Amplitude"
-    },
-    "degree": {
-     "anyOf": [
-      {
-       "maximum": 100,
-       "minimum": 0,
-       "type": "integer"
-      },
-      {
-       "type": "null"
-      }
-     ],
-     "default": null,
-     "title": "Degree"
-    },
     "n": {
      "anyOf": [
       {
@@ -211,6 +184,33 @@
      ],
      "default": null,
      "title": "N"
+    },
+    "record": {
+     "anyOf": [
+      {
+       "pattern": "^[RP][0-9]{3}$",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Record"
+    },
+    "seed": {
+     "anyOf": [
+      {
+       "maximum": 1000000,
+       "minimum": 0,
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Seed"
     }
    },
    "title": "Filters",
@@ -262,6 +262,19 @@
      "title": "Kind",
      "type": "string"
     },
+    "metrics": {
+     "items": {
+      "enum": [
+       "relative_l2",
+       "runtime_seconds"
+      ],
+      "type": "string"
+     },
+     "maxItems": 2,
+     "minItems": 1,
+     "title": "Metrics",
+     "type": "array"
+    },
     "records": {
      "items": {
       "pattern": "^[RP][0-9]{3}$",
@@ -279,19 +292,6 @@
      ],
      "title": "Version",
      "type": "string"
-    },
-    "metrics": {
-     "items": {
-      "enum": [
-       "relative_l2",
-       "runtime_seconds"
-      ],
-      "type": "string"
-     },
-     "maxItems": 2,
-     "minItems": 1,
-     "title": "Metrics",
-     "type": "array"
     }
    },
    "required": [
@@ -412,6 +412,14 @@
      "title": "Kind",
      "type": "string"
     },
+    "metric": {
+     "enum": [
+      "relative_l2",
+      "runtime_seconds"
+     ],
+     "title": "Metric",
+     "type": "string"
+    },
     "records": {
      "items": {
       "pattern": "^[RP][0-9]{3}$",
@@ -428,14 +436,6 @@
       "v2"
      ],
      "title": "Version",
-     "type": "string"
-    },
-    "metric": {
-     "enum": [
-      "relative_l2",
-      "runtime_seconds"
-     ],
-     "title": "Metric",
      "type": "string"
     }
    },

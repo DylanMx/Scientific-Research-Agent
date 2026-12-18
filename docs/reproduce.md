@@ -1,3 +1,11 @@
+See the [preview guide](portfolio/guide.md). Use the new wheel, keep credentials unset and use only plan for Q2.
+
+# 1.0.0-rc.5 · Reproduce
+
+Run tools/fq_summary.py to recompute the U comparison. Older scripts and figures refer to the labeled earlier cohorts.
+
+---
+
 # Reproduction from a fresh checkout
 Use Windows x64 with Python 3.13.7 or Ubuntu 24.04.5 on WSL 2 with Python 3.12.3 and UTF-8 mode. Install inside a fresh venv. Run all commands from the checkout root. Source data and model files are external to the wheel.
 
@@ -31,3 +39,10 @@ Use a new output directory each time. Check matrix sizes, local orders and indep
 ## Q2 · separate local credential and budget
 
 Read the [one-question guide](q2.md). The normal demo, tests and web UI never authorize a paid job. Review the task's search receipts to see the method actually used. A job may complete without a literature search. The state of execution and scientific evidence are separate.
+
+
+## Compatibility and current measurements
+The metadata floor is 3.11. Testing covered CPython 3.13 on Windows and 3.12 in Ubuntu under WSL 2. No 3.11 support claim is made for the complete lock. Keep model weights outside the project. For installed-package tests use `python -m pytest -q -o pythonpath= tests integration/test_http.py integration/test_boundaries.py`. RC4 local results and the inherited CI boundary are in [qualification](qualification.md).
+
+
+Run python tools/rc4_summary.py after extraction. It reads aggregate counts without credentials. Raw assessment records are private. Q0 is offline after installation. Q1 adds a local model. Both paths send zero provider requests.

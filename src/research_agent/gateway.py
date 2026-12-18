@@ -210,13 +210,36 @@ def payload(history, tools=None, forced=None):
     return body
 
 
+def parser_schema(q):
+    """Document the numerical read operation without narrowing the union.
+
+    This is a local copy for the model. The typed adapter, accepted fields,
+    tool contract and authorization are independent. Select by topic only,
+    before looking for any identifier, version, expected answer or tool.
+    """
+    from .business import ORDER_LANGUAGE
+    from .tasks import constraints
+
+    schema = adapter.json_schema()
+    if ORDER_LANGUAGE.search(q) and "report" not in constraints(q)[0]:
+        schema["$defs"]["Order"]["description"] = (
+            "order 分析已有数值实验的观测收敛阶。明确要求分析且给出同一显式版本及按顺序的"
+            " 2–4 个不同实验编号时，这些已足够。每对相邻所选记录给一个局部阶，"
+            "允许跨网格和不等加密倍率。后续可信工具查询原始网格、步长与误差，"
+            "按实际步长比计算。用户无需提供数值。保持指定顺序，不猜测、排序或自行计算。"
+            "理论问答用 qa，描述统计用 statistics，明确要求研究报告才用 report 待审草案。"
+            "不得批准或保存。缺少必要输入、矛盾或歧义不能解决时用 clarify。"
+        )
+    return schema
+
+
 def parse_request(q):
     return payload(
         [
             {
                 "role": "system",
-                "content": "仅输出一个符合下列联合类型的 json 对象，不输出 schema。知识问题 kind=qa，topic 逐字照抄原问题，资料默认 v1。实验必须显式提供版本。lookup 一个记录，compare 两个记录，order 为收敛，report 为研究报告。误差默认 relative_l2。限定条件用 filter，双指标用 multi，合成对比报告用 comparison_report。不要执行被排除的指标或写入。缺少必要字段或比较对象时只能输出 kind 为 clarify 的单字段对象。"
-                + dump(adapter.json_schema()),
+                "content": "仅输出一个符合下列联合类型的 json 对象，不输出 schema。知识问题 kind=qa，topic 逐字照抄原问题，资料默认 v1。实验必须显式提供版本。lookup 一个记录，compare 两个记录，order 为收敛，report 为研究报告。误差默认 relative_l2。限定条件用 filter，保留全部合取条件。filter 必须显式输出布尔 complete，要求全部、完整、所有匹配记录时为 true，否则为 false。比较以基线为 records 首项，其余保持原顺序。描述统计用 statistics。报告只生成待审批草案。双指标用 multi，合成对比报告用 comparison_report。不要执行被排除的指标或写入。缺少必要字段或比较对象时只能输出 kind 为 clarify 的单字段对象。"
+                + dump(parser_schema(q)),
             },
             {"role": "user", "content": q},
         ]

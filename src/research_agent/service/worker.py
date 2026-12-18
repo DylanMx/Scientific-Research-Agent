@@ -105,6 +105,8 @@ class Supervisor:
     def app(self, j, listener=None):
         check(j)
         b = json.loads(j["body"])
+        from .forms import recheck
+        recheck(b, self.library)
         method = b["retrieval"]
         demand(
             j["config"] == self.config(method) and accepts(b["question"], b["intent"]),

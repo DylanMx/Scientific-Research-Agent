@@ -1,0 +1,102 @@
+{
+  "A": [
+    11,
+    12
+  ],
+  "B": [
+    13,
+    16
+  ],
+  "calls": [
+    46,
+    49
+  ],
+  "tokens": [
+    78197,
+    66053
+  ],
+  "owner_review": {
+    "A": [
+      10,
+      12
+    ],
+    "B": [
+      13,
+      16
+    ],
+    "RRF@5": [
+      18,
+      20
+    ],
+    "direct": [
+      22,
+      22
+    ],
+    "facet": [
+      20,
+      23
+    ],
+    "B3": [
+      13,
+      16
+    ],
+    "refusal": [
+      2,
+      2
+    ],
+    "positive": 12,
+    "methods": {
+      "B2": [
+        5,
+        5
+      ],
+      "B3": [
+        4,
+        5
+      ],
+      "B0": [
+        1,
+        1
+      ],
+      "B1": [
+        0,
+        1
+      ]
+    }
+  },
+  "additional_screen": {
+    "first": {
+      "both": 7,
+      "first_only": 0,
+      "second_only": 2,
+      "neither": 5,
+      "missing": 2
+    },
+    "supplemented": {
+      "both": 8,
+      "first_only": 0,
+      "second_only": 2,
+      "neither": 6,
+      "missing": 0
+    },
+    "baselines": {
+      "both": 1,
+      "first_only": 1,
+      "second_only": 1,
+      "neither": 5,
+      "missing": 0
+    },
+    "original_missing_by_method": [
+      1,
+      1
+    ],
+    "observed_partner_passes": [
+      1,
+      0
+    ],
+    "attempts": 128,
+    "settled": 126,
+    "tokens": 165687,
+    "review": "pending"
+  }
+}

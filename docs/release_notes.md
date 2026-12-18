@@ -1,3 +1,3 @@
-# Draft for 1.0.0-rc.3
+# v1.0.0-preview.1 · Research Preview
 
-This candidate adds full-request coverage checks, observable facts and receipt checks for 16 scenarios, a pinned Git byte policy and a [disabled-by-default Q2 probe](q2.md). Use an empty local database. The historical estimates and the earlier live report are [documented separately](qualification.md). No public release or new scientific claim is implied.
+Two input modes now share the HTTP queue, task binding, LangGraph execution, evidence validation and approval transaction. Local demonstration, real CPU retrieval, explicit scope and scientific failure analysis. No new paid model experiment. Strict qualification remains unmet. Use a new, private runtime directory for this build. Do not migrate a paid database, historical run or approval. The legacy OpenAPI version identifies the HTTP base, not the distribution version. No production or autonomous research claims.

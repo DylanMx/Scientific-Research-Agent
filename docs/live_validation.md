@@ -1,10 +1,10 @@
 # Historical RC2 provider run
 
-The current environment has no fresh online success claim.
+This page describes the earlier L6 lifecycle. See [U results](results.md) for the later live evaluation.
 
 # A report through three real server processes
 
-The only approved online work was a small engineering check with DeepSeek, an offline BGE index, FAISS, BM25 and RRF. The local application persists provider replies before graph consumption and verifies every requested tool batch. A model cannot approve a write. Only aggregated observations are included here.
+The original L6 work was a small engineering check with DeepSeek, an offline BGE index, FAISS, BM25 and RRF. The local application persists provider replies before graph consumption and verifies every requested tool batch. A model cannot approve a write. Only aggregated observations are included here.
 
 | Chronology | What happened | Model requests |
 |---|---|---:|
@@ -17,6 +17,6 @@ The final task recorded 42 checkpoints, one operation, one report and one termin
 
 The fix keeps the original wire reply private. After validating the native calls, it removes accompanying prose from subsequent context, limits report tools to the current dependency step and lists only delivered receipt identifiers for the final selection. The backend still verifies exact names, normalized arguments, lineage, order and final references. In the successful live case no extra prose appeared. Offline and simulated tests exercised that branch.
 
-The initial pair remains one success and one failure. The explicit-term diagnostic and its repaired run are separate cases. The experiment cannot establish an accuracy rate, a causal improvement, or unrestricted autonomous planning. The original short report phrasing has no new live result on the repaired build. The paired model study and human semantic ratings are pending. Approval of a report authorizes storage only.
+The initial pair remains one success and one failure. The explicit-term diagnostic and its repaired run are separate cases. The experiment cannot establish an accuracy rate, a causal improvement, or unrestricted autonomous planning. The original short report phrasing has no new live result on the repaired build. See [subsequent paired and RC4 studies](results.md). Historical L6 semantic ratings remain separate from U. Approval of a report authorizes storage only.
 
 For a no-charge reproduction, follow [Q0 and Q1](reproduce.md). Examine `integration/test_native_projection.py` with Q1 for incorrect versions, queries, final references and untrusted text. Public exports intentionally contain no paid credential, authorization files, journals, review labels or private jobs.

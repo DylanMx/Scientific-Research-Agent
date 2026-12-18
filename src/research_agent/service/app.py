@@ -36,6 +36,14 @@ class Input(TaskInput):
     retrieval: Literal["bm25", "rrf", "dense"] = "bm25"
 
 
+from .forms import Form
+
+
+class Natural(Input):
+    input_mode: Literal["natural"]
+    contract: Literal["portfolio/1"]
+
+
 class Approval(Schema):
     approval_id: str = Field(pattern="^[0-9a-f]{64}$")
     draft_digest: str = Field(pattern="^[0-9a-f]{64}$")
@@ -48,6 +56,9 @@ class Accepted(Schema):
 
 
 class View(Schema):
+    input_mode: str = "natural"
+    contract: str = "research/4"
+    task: dict | None = None
     id: str
     state: str
     question: str
@@ -350,7 +361,7 @@ def create(root, **options):
 
     @api.post(RUN, status_code=202, response_model=Accepted)
     def create_run(
-        body: Input,
+        body: Input | Natural | Form,
         response: Response,
         idempotency_key: Annotated[str, Header()],
         u=Depends(actor),
@@ -364,13 +375,18 @@ def create(root, **options):
                     ).fetchone(),
                     "UNKNOWN_CHARGE",
                 )
-        demand(accepts(body.question, body.intent), "INTENT_CONFLICT", 422)
+        if isinstance(body, Form):
+            demand(s.mode == "SCRIPTED_LOCAL", "LOCAL_FORM_ONLY", 422)
+            payload = body.compile(s.library)
+        else:
+            payload = body.model_dump()
+        demand(accepts(payload["question"], body.intent), "INTENT_CONFLICT", 422)
         if s.mode == "LIVE":
             demand(body.retrieval == "rrf", "REAL_RAG_REQUIRED", 422)
             if s.journal is None:
                 raise Problem(503, "JOURNAL_REQUIRED")
             s.journal.permit(u, body.question, s.batch)
-        i = b.accept(u, idempotency_key, body.model_dump(), s.config(body.retrieval))
+        i = b.accept(u, idempotency_key, payload, s.config(body.retrieval))
         loc = RUN + "/" + i
         response.headers["Location"] = loc
         return Accepted(id=i, location=loc)

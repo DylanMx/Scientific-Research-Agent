@@ -1,20 +1,24 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Scientific Research Agent · 科研工作台</title><link rel="stylesheet" href="/assets/style.css"><script type="module" src="/assets/app.js"></script></head>
-<body><header><div class="brand"><svg viewBox="0 0 44 44" width="35" height="35" aria-hidden="true"><rect width="44" height="44" rx="11" fill="#0ba39c"/><path fill="none" stroke="white" stroke-width="2.4" d="M7 26q7-27 15-4t15-6M7 32h30M11 11v24"/><circle fill="#baffef" cx="22" cy="22" r="3"/></svg>Scientific Research Agent</div><span id="mode">本机工作台</span><span id="online">未连接</span><button id="logout" hidden>切换身份</button></header>
+<body><header><div class="brand"><svg viewBox="0 0 44 44" width="35" height="35" aria-hidden="true"><rect width="44" height="44" rx="11" fill="#0ba39c"/><path fill="none" stroke="white" stroke-width="2.4" d="M7 26q7-27 15-4t15-6M7 32h30M11 11v24"/><circle fill="#baffef" cx="22" cy="22" r="3"/></svg>Scientific Research Agent <em>RESEARCH PREVIEW</em></div><span id="mode">本机工作台</span><span id="online">未连接</span><button id="logout" hidden>切换身份</button></header>
 <div id="login"><small>LOCAL ACCESS</small><h1>进入科研工作台</h1><p>使用本机生成的个人访问令牌。凭据仅保存在当前页面内存。</p><form id="auth"><label for="token">访问令牌</label><input type="password" autocomplete="off" id="token" required><button class="primary">连接工作台</button></form></div>
 <div id="error" role="alert" hidden></div>
 <main hidden>
 <aside><section><small>01 / REQUEST</small><h2>新建科研任务</h2>
-<form id="compose"><label for="q">研究问题</label><textarea id="q" rows="4" required maxlength="1200" placeholder="输入文献问题，或指定记录编号与版本…"></textarea>
+<form id="compose">
+<div class="switch"><button type="button" id="nl" aria-pressed="true">自然语言</button><button type="button" id="form" aria-pressed="false">结构化任务</button></div>
+<div id="fields" hidden><label>分析类型<select id="kind"><option value="lookup">查询一条记录</option><option value="filter">按条件筛选</option><option value="compare">两组实验对比</option><option value="statistics">跨种子统计</option><option value="order">网格收敛阶</option><option value="comparison_report">实验比较报告</option><option value="report">收敛报告</option><option value="qa">文献问答</option></select></label><div id="slots"></div></div>
+<div id="free"><label for="q">研究问题</label><textarea id="q" rows="4" required maxlength="1200" placeholder="输入文献问题，或指定记录编号与版本…"></textarea></div>
 <div class="row"><label>意图<select id="intent"><option value="read">只读分析</option><option value="report">生成草案</option></select></label><label>新任务检索<select id="method"></select></label><label>版本<select id="version"><option value="">题内</option><option>v1</option><option>v2</option></select></label></div>
-<button id="send" class="primary">提交任务　→</button></form>
-<h3>示例 · 点击填入</h3><div id="examples"></div></section>
+<div id="brief" aria-live="polite"></div><details><summary>核对原始参数</summary><pre id="raw"></pre></details>
+<div id="hint" role="alert"></div><button id="send" class="primary">提交任务　→</button></form>
+<h3>自然语言示例 · 仅填入</h3><div id="examples"></div></section>
 <section><h2>最近任务 <button id="refresh" aria-label="刷新任务">↻</button></h2><input id="filter" type="search" placeholder="按问题搜索" aria-label="筛选任务"><nav id="recent"></nav></section></aside>
-<article><section><div class="bar"><small>02 / ANALYSIS</small><strong id="state" role="status">等待提交</strong></div><h1 id="title">有来源，可核对的科研分析</h1><div id="meta">选择左侧示例，或提出自己的问题。</div><div id="summary"></div><div id="actions"></div></section>
+<article><section><div class="bar"><small>02 / ANALYSIS</small><strong id="state" role="status">等待提交</strong></div><h1 id="title">从一个可核对的问题开始</h1><div id="meta">选择左侧示例，或提出自己的问题。</div><div id="summary"></div><div id="actions"></div></section>
 <section id="output"><h2>结果与观测</h2><p>可查询实验、比较指标或分析 Poisson 网格收敛。合成实验仅供方法演示。</p></section>
 <section><div class="bar"><h2>执行时间线</h2><button id="stream">暂停订阅</button></div><div id="connection" role="status"></div><ol id="events"></ol></section></article>
 <aside><section><small>03 / EVIDENCE</small><h2>证据与来源</h2><div id="proof"><p>提交任务后可核对引文、数据来源及可比条件。</p></div></section>
 <section><h2>资源与费用</h2><div id="budget"></div><p id="limit"></p></section>
-<section class="note"><h3>科学边界</h3><p>原文摘录需要人工核对。合成数据不代表模型实测。硬件不一致时无法从耗时推断算法加速。</p></section></aside></main>
+<section class="note"><h3>Research Preview · 科学边界</h3><p>历史 V 组 Graph 自动通过 3/16，样本不足。未通过严格科学发行。</p><p>原文摘录需要人工核对。合成数据不代表模型实测。硬件不一致时无法从耗时推断算法加速。</p></section></aside></main>
 <footer>Evidence-grounded Research &amp; Experiment Workflow System　 /　Local research workspace</footer>
 </body></html>

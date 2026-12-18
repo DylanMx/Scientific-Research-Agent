@@ -1,4 +1,14 @@
-# What this build demonstrates
+# 1.0.0-rc.5 · Qualification
+
+Owner review with AI assistance is complete for U. The study missed strict scientific qualification. The older C review remains deferred. No new remote CI, publication, public clone or production readiness claim. See [current results](results.md).
+
+---
+
+# RC4 qualification boundaries
+
+Windows Q1 source plus integration passed 294 checks and 70 private guards. The isolated Q0 wheel passed 274 overlapping checks. Ubuntu WSL 2 used the same wheel and passed 294 checks. A missing archived fixture failed one of 70 private checks on the first staging pass. After restoring that fixture the entire private suite passed. The two local Chrome probes exercised clarification and multi-source evidence. Earlier restart, Q2, and private remote results retain their historical build identities. GitHub private main 06857cc6 passed Windows and Ubuntu Q0 in run 49799505180. RC4 has no remote result.
+
+## Prior reference
 
 The application runs on one trusted workstation with local accounts. A record lookup returns evidence for the requested version. For example, asking to query R001 v1 and multiply the error by two now ends in CLARIFY with no tool result. There is no inference engine for confidence intervals or significance tests. Try the [16 public scenarios](../evaluation/public/scenarios.json) with the [reproduction guide](reproduce.md).
 
@@ -31,6 +41,9 @@ Windows CPU, local scripted responses and disposable test approvals were used fo
 
 ## Cross-platform verification
 
-A clean Ubuntu 24.04.5 LTS guest on WSL 2 and Windows x64 each passed 247 Q0 tests and 267 Q1 tests. Both exercised Uvicorn, real HTTP and SSE, SQLite and LangGraph. Real Chrome on each host checked authorization and downloaded one test report. The earlier live L6 was a separate provider run.
+The archived RC2 migration passed on both local platforms. Both exercised Uvicorn, real HTTP and SSE, SQLite and LangGraph. Real Chrome on each host checked authorization and downloaded one test report. The earlier live L6 was a separate provider run.
 
 Both CPU installations built new FAISS indexes. The maximum change in embedding components was below 1.6e-7, with no top-five changes in 288 segmentation, method and question comparisons. Binary vector hashes and snapshot identities differ. Repeated local D/V/H scores matched, including the extra citation in the validation failure. The holdout was already known to the project author. These measurements only establish local reproducibility.
+
+
+See [owner-reviewed outcomes](results.md). Paired evaluation, matched baselines and candidate-specific remote validation remain open. The previous CI run was for 06857cc69993e1628de61394afbe839bd46e1167.

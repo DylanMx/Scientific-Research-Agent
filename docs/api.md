@@ -1,3 +1,5 @@
+See the [typed entry and current OpenAPI file](portfolio/api.md) for Portfolio Edition. The base interface below remains available.
+
 # Using the HTTP contract
 
 The [OpenAPI document](../contracts/openapi.json) and [service schema](../contracts/service.sql) describe the local interface. Start with GET /health/live, GET /health/ready and authenticated GET /api/v1/capabilities. Send the bearer credential only in Authorization. Never put it in a link, console trace or question.

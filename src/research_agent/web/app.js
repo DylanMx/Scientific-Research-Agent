@@ -24,7 +24,7 @@ async function request(url,body,key,opts={}){
 }
 const read=async url=>(await request(url)).json()
 function reset(){
- epoch++;session++;stream?.abort();token='';current='';history=[];cursors.clear();pending=null
+ $('compose').reset();switchTo(false);epoch++;session++;stream?.abort();token='';current='';history=[];cursors.clear();pending=null
  for(const k of ['events','summary','title','proof','recent','actions','output','budget','meta','connection'])$(k).replaceChildren()
  $('q').value='';$('filter').value='';$('logout').hidden=true;$('login').hidden=false;document.querySelector('main').hidden=true
  $('online').textContent='未连接';$('mode').textContent='本机工作台';$('state').textContent='等待提交';clear()
@@ -35,7 +35,7 @@ $('auth').onsubmit=async e=>{
  try{
   cap=await read(api+'/capabilities')
   $('login').hidden=true;$('logout').hidden=false;document.querySelector('main').hidden=false
-  $('mode').textContent=cap.mode+' · 可用 '+(cap.retrieval.length>1?'BM25 / BGE / RRF':'BM25')
+  $('mode').textContent=(cap.mode==='SCRIPTED_LOCAL'?'本地脚本 · 零付费':cap.mode)+' · 可用 '+(cap.retrieval.length>1?'BM25 / BGE / RRF':'BM25')
   $('online').textContent='已连接 · '+cap.owner
   $('limit').textContent='执行槽 '+cap.workers+' · 队列 '+cap.queue+' · '+cap.schema
   $('method').replaceChildren(...cap.retrieval.map(k=>new Option(({bm25:'BM25',dense:'Dense',rrf:'Hybrid'})[k],k)))
@@ -44,11 +44,11 @@ $('auth').onsubmit=async e=>{
  }catch(e){reset();warn(e)}
 }
 for(const [name,q]of [['文献 · gPC 选基','gPC 正交展开如何根据概率分布选基'],['比较 · 误差与耗时','比较 R001 R002 v1 误差和耗时'],['对照 · 硬件差异','比较 R029 R030 v1 误差和耗时'],['报告 · Poisson 收敛','Poisson P015 P031 P063 P127 v1 收敛阶研究报告']]){
- button($('examples'),name,()=>{$('q').value=q;$('intent').value=q.includes('报告')?'report':'read';$('version').value='';$('q').focus()})
+ button($('examples'),name,()=>{switchTo(false);$('q').value=q;$('intent').value=q.includes('报告')?'report':'read';$('version').value='';$('q').focus();preview()})
 }
 $('compose').onsubmit=async e=>{
  e.preventDefault();clear()
- const body={question:[$('q').value.trim(),$('version').value].filter(Boolean).join(' '),intent:$('intent').value,retrieval:$('method').value}
+ const body=preview();if(!body)return
  if(cap.mode==='LIVE'&&!confirm('此请求可能产生真实费用。仅可发送已获授权的公开资料，确认提交？'))return
  const sig=JSON.stringify(body)
  if(pending?.sig!==sig)pending={sig,key:crypto.randomUUID()}
@@ -59,7 +59,7 @@ $('compose').onsubmit=async e=>{
   const a=await r.json()
   if(id!==session||tag!==epoch)return
   pending=null;await select(a.id)
- }catch(e){if(id===session)warn(e)}finally{$('send').disabled=false}
+ }catch(e){if(id===session){$('hint').textContent=explain(e);warn(e)}}finally{$('send').disabled=false}
 }
 function recent(){
  $('recent').replaceChildren()
@@ -105,6 +105,11 @@ function show(result,path,t){
   return
  }
  const x=f.facts||f
+ if(x.orders)el('p','局部阶 p = ln(E粗 / E细) ÷ ln(h粗 / h细)　·　无量纲',box)
+ if(x.metrics||x.comparable!=null)el('p',(result.records||f.records||[]).join(' → ')+'　/　基线 → 候选　·　下降率按基线归一，耗时比小于 1 表示候选更慢。',box)
+ if(x.sample_std!=null)el('p','样本标准差分母 n−1，总体标准差分母 n。未采集的观测不补零。',box)
+ if(f.record_id)el('p',f.dataset_version+' · '+f.case_id+' · seed '+f.seed+' · '+JSON.stringify(f.parameters),proof)
+
  if(f.table){el('p',f.origin+' · '+f.version,proof);el('p',f.limitations,proof)}
  if(x.orders){
   plot(x);table(['网格','相对 L2','局部阶'],x.h.map((h,i)=>[Math.round(1/h)-1,x.errors[i].toExponential(5),i?x.orders[i-1].toFixed(6):'—']))
@@ -160,8 +165,16 @@ async function display(t,path){
  const search=facts?.claims?.length||facts?.source&&facts?.extract
  const observed=search?('文献证据 · '+j.retrieval.toUpperCase()):'当前结果无文献摘录'
  $('meta').textContent+='　·　'+observed+'　·　'+(j.state==='SUCCEEDED'?'流程已结束，科学结论仍需核对':'尚未确认科学结论')
- show(j.result,path,t)
  const bar=$('actions')
+ show(j.result,path,t)
+ if(j.outcome==='CLARIFY'||j.outcome==='ABSTAINED'||j.state==='FAILED'){
+  $('state').textContent=j.outcome==='CLARIFY'?'需要澄清':j.outcome==='ABSTAINED'?'缺少证据':'未完成'
+  el('p','未确认完整结果。将多个要求拆开，检查版本与编号。切换入口不会自动重试。',bar)
+  button(bar,'改用结构化任务',()=>{switchTo(true);$('kind').focus()})
+ }
+ if(j.task)el('p','结构化任务 · '+j.task.version+' · '+j.task.kind,$('proof'))
+
+
  async function act(action,body={}){
   if(t!==epoch)return
   $('state').textContent='正在处理';$('connection').textContent='核对回执'
@@ -237,3 +250,93 @@ $('stream').onclick=()=>{
  if(paused){clear();select(current,true).catch(warn)}
  else{paused=true;stream?.abort();$('connection').textContent='已暂停订阅，后台继续';$('stream').textContent='重新连接'}
 }
+
+let structured=false
+const labels={relative_l2:'相对 L2 误差',runtime_seconds:'耗时 / s',both:'误差和耗时'}
+const fields={case:'案例 C05',geometry:'几何 circle / ellipse / petal / square',method:'方法 gPC-sim / PINN-sim / FD5',seed:'种子',degree:'阶数',amplitude:'扰动幅度',n:'网格 n',record:'记录编号'}
+function switchTo(on){
+ structured=on
+ $('nl').setAttribute('aria-pressed',!on);$('form').setAttribute('aria-pressed',on)
+ $('fields').hidden=!on;$('free').hidden=on;$('q').required=!on
+ $('intent').parentElement.hidden=on
+ $('version').options[0].disabled=on
+ $('version').value=on?'v1':''
+ slots()
+}
+function slots(){
+ const s=$('slots'),k=$('kind').value
+ s.replaceChildren()
+ if(!structured){preview();return}
+ const add=(id,label,options,placeholder)=>{
+  const l=el('label',label,s),x=el(options?'select':'input','',l);x.id=id
+  if(options)for(const [v,t]of Object.entries(options))x.add(new Option(t,v))
+  else x.placeholder=placeholder||''
+ }
+ if(k==='qa')add('topic','单个文献问题',null,'输入问题，版本在下方选择')
+ else if(k==='filter'){
+  el('p','所有填写的条件必须同时满足。至少填写一项。',s)
+  for(const [id,l]of Object.entries(fields))add('f_'+id,l)
+  add('full','范围',{all:'要求全部匹配',page:'允许截断'})
+ }else{
+  const grid=['report','order'].includes(k),pair=['comparison_report','compare'].includes(k)
+  add('ids',grid?'粗 → 细网格，2–4 条':pair?'基线 → 候选，两条记录':k==='lookup'?'记录编号':'独立种子，同组 2–4 条',null,grid?'P015 P063 P127':pair?'R001 R002':k==='lookup'?'R017':'R007 R009 R011')
+  if(pair||k==='statistics')add('metric','计算范围',pair?labels:{relative_l2:labels.relative_l2,runtime_seconds:labels.runtime_seconds})
+ }
+ preview()
+}
+function payload(){
+ const retrieval=$('method').value,version=$('version').value,contract='portfolio/1'
+ if(!structured){
+  const q=$('q').value.trim()
+  if(!q)throw Error('请填写一个问题，或选用下方示例。')
+  return {contract,input_mode:'natural',question:[q,version].filter(Boolean).join(' '),intent:$('intent').value,retrieval}
+ }
+ const k=$('kind').value,t={kind:k,version}
+ if(k==='qa'){
+  t.topic=$('topic').value.trim()
+  if(!t.topic)throw Error('请输入知识库问题。')
+ }else if(k==='filter'){
+  t.filters={};t.complete=$('full').value==='all'
+  for(const id of Object.keys(fields)){
+   let v=$('f_'+id).value.trim()
+   if(!v)continue
+   if(['n','degree','seed','amplitude'].includes(id)){
+    if(!(id==='amplitude'?/^(0|1)(\.\d+)?$/:/^(0|[1-9]\d*)$/).test(v))throw Error('请核对数值格式 · '+fields[id])
+    v=Number(v)
+   }
+   t.filters[id]=v
+  }
+  if(!Object.keys(t.filters).length)throw Error('请至少选择一个条件。')
+ }else{
+  t.records=$('ids').value.trim().toUpperCase().split(/[ ,，\s]+/)
+  const n=t.records.length
+  if(!t.records.every(x=>/^[RP]\d{3}$/.test(x))||new Set(t.records).size!==n)throw Error('请输入不重复的记录编号，如 R001。')
+  if(k==='lookup'?n!==1:n<2||n>(['compare','comparison_report'].includes(k)?2:4))throw Error('请按提示核对记录数量。')
+  if($('metric')){
+   const m=$('metric').value
+   if(m==='both'||k==='comparison_report'){
+    t.metrics=m==='both'?['relative_l2','runtime_seconds']:[m]
+    if(k==='compare')t.kind='multi'
+   }else t.metric=m
+  }
+ }
+ return {input_mode:'structured',contract,task:t,retrieval,intent:k.endsWith('report')?'report':'read'}
+}
+function preview(){
+ $('hint').textContent='';$('brief').textContent='';$('raw').textContent=''
+ try{
+  const x=payload(),t=x.task
+  $('brief').textContent=(x.intent==='report'?'仅生成待审批草案':t?.kind==='compare'||t?.kind==='multi'?'只读比较':'只读分析')+' · '+(t?[t.version,t.records?.join(' → ')||t.topic||JSON.stringify(t.filters),$('metric')?labels[$('metric').value]:''].filter(Boolean).join(' · '):x.question)
+  $('raw').textContent=JSON.stringify(x,null,2)
+  return x
+ }catch(e){$('hint').textContent=e.message}
+}
+function explain(e){
+ const tips={INTENT_CONFLICT:'意图不符，请检查是否要求生成报告。',GRID_ORDER:'请选择 P 系列网格，按粗到细排列。',RECORD_VERSION:'该版本中无此记录。',LOSSY_CONVERSION:'无法完整表达这些条件，请拆分请求。',VERIFICATION_FAILED:'请检查样本组别、种子和指标定义。',INVALID_FIELDS:'请核对版本、编号、几何名称及数值范围。'}
+ return tips[e.message.split(' ')[0]]||e.message
+}
+$('nl').onclick=()=>switchTo(false)
+$('form').onclick=()=>switchTo(true)
+$('kind').onchange=slots
+$('compose').addEventListener('input',preview)
+

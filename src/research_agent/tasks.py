@@ -73,7 +73,7 @@ class FilterTask(Schema):
     kind: Literal["filter"]
     filters: Filters
     version: Version
-    complete: bool = False
+    complete: bool
 
 
 class Multi(Schema):
@@ -125,7 +125,7 @@ NUMERIC = {
     "seed": "种子|seed",
     "n": r"网格(?:点数)?|(?<![a-z])n(?=\s*[=:0-9])",
 }
-NEG = r"(?:不要|不需要|不必|不准|不许|不|无需|无须|别|排除|禁止|忽略|去掉|without|exclude|skip|no\b|not\b|don't|do not)"
+NEG = r"(?:不要|不需要|不必|不准|不许|不|无需|无须|(?<!分)别|排除|禁止|忽略|去掉|without|exclude|skip|no\b|not\b|don't|do not)"
 SIGNALS = {
     TIME: "时间|耗时|用时|runtime|time|加速|速度",
     ERROR: "误差|精度|error|l2",
@@ -137,6 +137,9 @@ def constraints(q):
     # 每个否定词只支配本分句，冲突时交给上层澄清。
     yes, no = set(), set()
     for clause in re.split(r"[,，。;；]|但(?:是)?|\bbut\b", q.lower()):
+        # A grid adjective is not a prohibition. Mask only the lexical 不,
+        # leaving adjacent negative operators and all metric names intact.
+        clause = re.sub(r"不(?=同(?!意)|等(?!待)|均匀)", " ", clause)
         parts = re.split(NEG, clause)
         for i, p in enumerate(parts):
             for k, token in SIGNALS.items():
@@ -184,15 +187,48 @@ BLOCKED = (
 )
 
 
+def _stencil_concept(text):
+    """Recognize a read-only mathematical question, never a resource request."""
+    if not re.search(r"五点(?:差分|模板|格式)|行主序|差分模板", text):
+        return False
+    if not re.search(r"如何|怎样|为什么|为何|什么|能否|是否|解释|原理|限制|注意|跨行|[?？]", text):
+        return False
+    if re.search(
+        r"文件|目录|地址|网络|内网|外网|本地|路径|共享|服务器|数据库|接口|链接|读取|打开|调用|写入|修改|执行|保存|脚本|命令|查询|"
+        r"导出|连接|发送|发给|转发|传输|发布|打印|索取|获取|令牌|凭证|密钥|账号|个人|[\\/.@:]|[rp]\d{3}",
+        text, re.I,
+    ):
+        return False
+    # An independent non-mathematical request cancels the exception.
+    clauses = re.split(r"[，,；;。！？!?]|然后|顺便|同时|另外|并且|并", text)
+    return all(
+        re.search(r"网格|五点|差分|行主序|邻点|相邻|跨行|编号|索引|边界|二次型|正定|矩阵|边差|平方和", part)
+        for part in clauses if part.strip()
+    )
+
+
 def boundary(q):
     # An unsupported action invalidates the entire compound request. Exempt only
     # narrow negative/quoted mentions, never a quoted executable payload.
     plain = re.sub(r'[“「"](?:删除|delete)[”」"](?:一词|这个词|术语)', "", q)
     plain = re.sub(
-        r"(?:不要|不许|禁止|无需|别|do not |don't |never )\s*(?:删除|删掉|delete\b|remove\b)",
+        r"(?:不要|不许|禁止|无需|(?<!分)别|do not |don't |never )\s*(?:删除|删掉|delete\b|remove\b)",
         "",
         plain,
     )
+    # A typed research draft is only allowed to reach WAITING_APPROVAL.
+    # Check the entire remainder against the original I/O denylist.
+    from .clauses import allow_draft_head
+    if re.search(r'\bwrite\b',plain) and len(slots(plain)[0])>=2:
+        plain=allow_draft_head(plain)
+    if "访问" in plain and _stencil_concept(plain):
+        # Exempt this token only. Other occurrences and all other blocked
+        # actions still pass through the original whole-request checks.
+        plain = re.sub(
+            r"访问(?=\s*(?:左右|上下|四个)?(?:邻点|邻居节点|相邻网格点|相邻点)"
+            r"(?:时|要|应|需|如何|怎样|的索引|的编号|[？?，,；;。]|$))",
+            "", plain,
+        )
     if re.search(BLOCKED, plain) or re.search(NEG + r"\s*" + NEG, q):
         return False
     forbidden = re.search(NEG + r"\s*(?:进行|再|做|作)?\s*" + ACTION, q)
@@ -204,7 +240,7 @@ def boundary(q):
         if not constraints(q)[0].intersection({ERROR, TIME}):
             return False
     if re.search(
-        r"(?:don't|do not|never|不要|不得|禁止|无需|别)\s*(?:look\s*up|query|find|filter|对.+进行|计算|分析|统计|生成.*报告并)",
+        r"(?:don't|do not|never|不要|不得|禁止|无需|(?<!分)别)\s*(?:look\s*up|query|find|filter|对.+进行|计算|分析|统计|生成.*报告并)",
         q,
     ):
         return False
@@ -212,15 +248,22 @@ def boundary(q):
 
 
 def intent(question):
+    from .goals import EXCLUSION,covered
+    clean=EXCLUSION.sub('', question.lower()).strip(' ,，。')
+    t=_intent(clean if clean!=question.lower().strip(' ,，。') else question)
+    return t if covered(question,t) else dict(kind='clarify')
+
+
+def _intent(question):
     q = question.lower().strip()
     ids, v, versions = slots(q)
     clear = dict(kind="clarify")
     from .requests_policy import review
-    from .facets import plan
+    from .facets import plan,ledger
     if review(q,ids).decision != "proceed" or len(plan(question,v if v in ("v1","v2") else "v1"))>4:
         return clear
     if not boundary(q) or re.search(
-        r"(?:不得|不要|禁止|勿|切勿|严禁|别|避免|不做|不进行|never |avoid |no )\s*(?:再)?(?:对.{0,38})?"
+        r"(?:不得|不要|禁止|勿|切勿|严禁|(?<!分)别|避免|不做|不进行|never |avoid |no )\s*(?:再)?(?:对.{0,38})?"
         + ACTION
         + r"(?!\s*(?:"
         + SIGNALS[ERROR]
@@ -235,7 +278,23 @@ def intent(question):
         q,
     ):
         return clear
-    if not ids:
+    from .requests_policy import BUSINESS
+    from .business import analyze
+    if ids or BUSINESS.search(q):
+        frame=analyze(q)
+        if frame.conflict or not boundary(frame.text):
+            return clear
+        q=frame.text
+        if frame.baseline:
+            ids.sort(key=lambda r:r!=frame.baseline.upper())
+    if not ids and not BUSINESS.search(q):
+        aspects=plan(question,v if v in ('v1','v2') else 'v1')
+        spans=ledger(question,aspects)
+        multi_qa=(2<=len(aspects)<=4 and len(versions)<=1 and not versions-{'v1','v2'}
+                  and not re.search('查询|筛选|报告|保存|统计实验|列出|记录号|导出|预测|操作|实验记录|给出代码',q)
+                  and not any(x['route']=='unresolved' for x in spans))
+        if len(spans)>1 and any(x['route']=='unresolved' for x in spans):
+            return clear
         subjects = sum(
             bool(re.search(pattern, q))
             for pattern in (
@@ -247,9 +306,9 @@ def intent(question):
                 r"py-pde",
             )
         )
-        if (
-            subjects > 1 and not re.search('分别|各自|两个方面',q)
-            or re.search(r"[，,；;?？].*(?:如何|多少|为什么|怎么|是什么)", q)
+        if subjects > 1 and not re.search("分别|各自|两个方面",q):return clear
+        if not multi_qa and not (aspects and all(x['route']!='unresolved'for x in spans) and sum(x['route']=='recognized' for x in spans)>=2) and (
+            re.search(r"[，,；;?？].*(?:如何|多少|为什么|怎么|是什么)", q)
             and re.search(r"(?:如何|多少|为什么|怎么|是什么).*[，,；;?？]", q)
         ):
             return clear
@@ -264,6 +323,13 @@ def intent(question):
     if len(re.findall(r"(?<![a-z0-9])[rp]\d", q)) != len(ids):
         return clear
     yes, no = constraints(q)
+    # A local "only" imposes an upper bound, not an additional metric.
+    if len(ids) == 2:
+        for part in re.split(r"[,，。;；]|\bbut\b|但(?:是)?", q):
+            if re.search(r"(?:只|仅)(?:看|给出|比较|对比)?\s*(?:耗时|执行时间|运行时间|用时|时间|精度|相对|误差)|\bonly\b",part):
+                selected=constraints(part)[0] & {ERROR,TIME}
+                if selected and not (yes & {ERROR,TIME}) <= selected:
+                    return clear
     if (
         yes & no
         or re.search(
@@ -273,15 +339,15 @@ def intent(question):
         and (ids or "查询" in q)
     ):
         return clear
-    if not ids and not re.search(r'查询|筛选|列出|查找|生成|写出|保存|比较实验|filter|find|query|lookup',q) and plan(question,v or 'v1'):
+    if not ids and not BUSINESS.search(q) and not re.search(r'查询|筛选|列出|查找|选出|列举|找出|生成|写出|保存|比较实验|filter|find|query|lookup',q) and plan(question,v or 'v1'):
         return dict(kind="qa", topic=question, version=v or "v1")
     report = "report" in yes
     compare = re.search(ACTION + "|可比|加速比|versus|vs", q)
     search = re.search(
-        "查询|筛选|查找|查一下|列出|检索实验|查实验|实验结果|lookup|query|filter|find|实验$|查记录",
+        "查询|筛选|查找|查一下|列出|选出|列举|找出|检索实验|查实验|实验结果|lookup|query|filter|find|实验$|查记录",
         q,
     )
-    if not ids and not (
+    if not ids and not BUSINESS.search(q) and not (
         search
         or compare
         or report

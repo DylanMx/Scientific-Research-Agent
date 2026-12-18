@@ -1,0 +1,185 @@
+{
+  "edition": "U",
+  "build": "08f610fc55dd8b6189467b1fb88f6157cbe7153505582af8c9705bb4025c2767",
+  "scope": "first run, automated and reviewed aggregates",
+  "pair": [
+    4,
+    0,
+    0,
+    12
+  ],
+  "baseline": [
+    2,
+    1,
+    1,
+    4
+  ],
+  "retrieval": [
+    [
+      2,
+      2,
+      1
+    ],
+    [
+      2,
+      2,
+      1
+    ],
+    [
+      2,
+      2,
+      1
+    ],
+    [
+      2,
+      2,
+      1
+    ],
+    [
+      2,
+      2,
+      1
+    ],
+    [
+      2,
+      2,
+      1
+    ],
+    [
+      2,
+      2,
+      1
+    ]
+  ],
+  "requests": 80,
+  "tokens": 97206,
+  "known_e8": 11781008,
+  "approved_release": false,
+  "reviewed": {
+    "pair": [
+      4,
+      0,
+      0,
+      12
+    ],
+    "baseline": [
+      1,
+      0,
+      1,
+      6
+    ],
+    "reviewers": 1,
+    "ai_assisted": true,
+    "eligible": false,
+    "methods": {
+      "B0": {
+        "strict": [
+          1,
+          8
+        ],
+        "positive": 0,
+        "claim": [
+          0,
+          0
+        ],
+        "claim_direct": [
+          0,
+          0
+        ],
+        "facet": [
+          0,
+          0
+        ],
+        "refusal": [
+          1,
+          1
+        ],
+        "correctness": [
+          1,
+          7
+        ]
+      },
+      "B1": {
+        "strict": [
+          2,
+          8
+        ],
+        "positive": 6,
+        "claim": [
+          4,
+          6
+        ],
+        "claim_direct": [
+          4,
+          6
+        ],
+        "facet": [
+          8,
+          14
+        ],
+        "refusal": [
+          1,
+          1
+        ],
+        "correctness": [
+          0,
+          0
+        ]
+      },
+      "B2": {
+        "strict": [
+          4,
+          16
+        ],
+        "positive": 7,
+        "claim": [
+          15,
+          15
+        ],
+        "claim_direct": [
+          15,
+          15
+        ],
+        "facet": [
+          12,
+          31
+        ],
+        "refusal": [
+          0,
+          1
+        ],
+        "correctness": [
+          0,
+          0
+        ]
+      },
+      "B3": {
+        "strict": [
+          4,
+          16
+        ],
+        "positive": 7,
+        "claim": [
+          15,
+          15
+        ],
+        "claim_direct": [
+          15,
+          15
+        ],
+        "facet": [
+          12,
+          31
+        ],
+        "refusal": [
+          0,
+          1
+        ],
+        "correctness": [
+          0,
+          0
+        ]
+      }
+    }
+  }
+}

@@ -35,8 +35,11 @@ jobs:
           git diff --exit-code
       - run: python -m pytest -q -o pythonpath= tests integration/test_http.py integration/test_boundaries.py
       - run: python -m research_agent.q2 plan
-      - run: python -m pytest -q tests integration/test_http.py integration/test_boundaries.py --junitxml=results.xml
+      - run: python -m pytest -q tests integration/test_http.py integration/test_boundaries.py integration/test_portfolio.py --junitxml=results.xml
       - run: python -m integration.demo
       - run: python tools/audit_results.py
       - run: python tools/verify_summary.py
       - run: python tools/reproduce_examples.py
+      - run: python tools/fq_summary.py
+      - run: python -O -m integration.test_portfolio
+      - run: python -m integration.methods

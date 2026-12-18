@@ -1,3 +1,9 @@
+# 1.0.0-rc.5 · Dependency Triage
+
+2026-12-17 · OSV and PyPI package-version lookups returned no published matches across 94 pins. This is a dated dependency screen. Recheck before deployment. See [security](security.md).
+
+---
+
 # 模型栈逐项复核
 
 执行日按 OSV 的 PyPI 范围比较。CPU 构建按上游基础版本保守匹配。公告行可能互为别名。last_affected 只给出受影响末版。
